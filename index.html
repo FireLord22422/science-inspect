@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Inspect</title>
+<meta name="description" content="Swipe through science. Science Inspect learns what you work on and finds the papers you'd otherwise miss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident product launch, clean and scientific, never hypey.
+   IDEA: a journal's contents page you can flick through like a social feed.
+   PICTURE: a phone holding a live stack of real paper cards, mid-swipe.
+   COLOUR and TYPE: white and ink, ultramarine for save, signal red for read; Spectral titles, Archivo UI.
+   LAYOUT: hero with the phone, then how it works, features, access, waitlist, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e14);--card:light-dark(#fff,#161823);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5b66,#a3a1b0);--line:light-dark(#e3e1ea,#2a2c3a);--soft:light-dark(#f4f3f8,#1a1c28);--save:light-dark(#1d2bd8,#7d87ff);--read:light-dark(#d4002a,#ff5c72);--ok:light-dark(#0b7a4f,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(5vw,18px)}
+h2{font:800 clamp(30px,4vw,44px)/1.05 Archivo;font-stretch:115%;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.lede{color:var(--mute);max-width:60ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);font-size:16px}
+.btn.pri{background:var(--save);border-color:var(--save);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--save);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{display:flex;align-items:center;gap:18px;padding-block:18px;flex-wrap:wrap}
+nav .logo{font:800 22px Archivo;font-stretch:120%;text-decoration:none;display:flex;align-items:center;gap:9px}
+nav .logo i{width:22px;height:28px;border-radius:5px;background:var(--save);box-shadow:5px -4px 0 -1px var(--read);display:inline-block;rotate:-8deg}
+nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+.mock{font-size:13px;color:var(--mute);background:var(--soft);padding:4px 10px;border-radius:99px}
+</style>
+<nav class="wrap" aria-label="Main">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Science Inspect</a>
+  <span class="mock">Mock site, not launched</span>
+  <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#access">Access</a><a href="app.html">Open the app</a></div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,70px);align-items:center;padding-block:clamp(20px,5vw,60px) clamp(40px,6vw,90px)}
+.hero h1{font:800 clamp(44px,7vw,84px)/.98 Archivo;font-stretch:118%;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--save)}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:var(--mute);margin:0 0 28px;max-width:34ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.phone{justify-self:center;width:min(330px,86vw);aspect-ratio:9/18.5;border-radius:44px;background:var(--ink);padding:12px;position:relative;box-shadow:0 40px 70px -30px rgba(20,17,60,.45)}
+.screen{position:absolute;inset:12px;border-radius:33px;background:var(--soft);overflow:hidden;padding:46px 14px 14px}
+.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:90px;height:22px;border-radius:99px;background:var(--ink)}
+.pc{position:absolute;left:14px;right:14px;top:58px;height:62%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px;font-size:12px}
+.pc h3{margin:2px 0 0;font:600 18px/1.2 Spectral,Georgia,serif}
+.pc .m{color:var(--mute)}
+.pc .w{margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.ch{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-right:4px}
+.ch.oa{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pc.b3{transform:translateY(22px) scale(.9);opacity:.5}.pc.b2{transform:translateY(11px) scale(.95);opacity:.8}
+.pc.top{animation:sw 5s ease-in-out infinite}
+@keyframes sw{0%,45%{transform:none}60%{transform:translateX(34px) rotate(6deg)}75%,100%{transform:none}}
+.st{position:absolute;top:14px;right:14px;font:800 13px Archivo;font-stretch:120%;color:var(--save);border:2px solid;border-radius:6px;padding:1px 6px;rotate:-8deg;animation:fade 5s infinite}
+@keyframes fade{0%,48%{opacity:0}60%{opacity:1}75%,100%{opacity:0}}
+.pbtns{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.pbtns span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:18px}
+.pbtns .s{background:var(--save);border-color:var(--save);color:#fff}.pbtns .r{color:var(--read)}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,80vw)}}
+</style>
+<section class="wrap hero" id="top">
+  <div>
+    <h1>Swipe through <em>science.</em></h1>
+    <p>Science Inspect learns what you work on and lines up the papers you'd otherwise miss, one card at a time.</p>
+    <div class="ctas"><a class="btn pri" href="app.html">Try the prototype →</a><a class="btn" href="#waitlist">Join the waitlist</a></div>
+  </div>
+  <div class="phone" role="img" aria-label="Phone showing a stack of paper cards being swiped right to save">
+    <div class="screen">
+      <div class="pc b3"></div><div class="pc b2"></div>
+      <div class="pc top"><span class="st">SAVE</span>
+        <div><span class="ch">iPSC microglia</span><span class="ch oa">Free · PMC</span></div>
+        <h3>A CRISPRi/a platform in human iPSC-derived microglia uncovers regulators of disease states</h3>
+        <div class="m">Nat Neurosci · 2022</div>
+        <div class="w m">Matches your <b style="color:var(--ink)">iPSC microglia</b> interest · free to read</div>
+      </div>
+      <div class="pbtns" aria-hidden="true"><span>←</span><span class="r">↑</span><span class="s">→</span></div>
+    </div><div class="notch"></div>
+  </div>
+</section>
+
+<style>
+.band{background:var(--soft);padding-block:clamp(48px,7vw,96px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step b{display:block;font:800 22px/1.15 Archivo;font-stretch:112%;margin-bottom:8px}
+.step p{margin:0;color:var(--mute)}
+.gest{display:flex;gap:8px;margin-bottom:12px}
+.gest span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:780px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>Tell it your work. Then just swipe.</h2>
+  <p class="lede">No keyword alerts to set up or inbox digests to wade through. The feed learns from how you react to each paper.</p>
+  <div class="steps">
+    <div class="step"><b>Seed your profile</b><p>Paste an abstract, connect your ORCID, or pick a few papers you love. That's enough for the first card to be relevant.</p></div>
+    <div class="step"><div class="gest"><span>← pass</span><span style="color:var(--save)">save →</span><span style="color:var(--read)">↑ read now</span></div><b>Swipe the feed</b><p>Each card is one paper: title, the key figure when it's open access, and a two-line plain-language summary.</p></div>
+    <div class="step"><b>Watch it sharpen</b><p>Every swipe updates your interest profile. Within a session the feed shifts from broad to precisely your corner of the field.</p></div>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px);margin-top:28px}
+.feat div{padding:22px 0;border-bottom:1px solid var(--line)}
+.feat b{font:700 20px/1.2 Archivo;font-stretch:110%}
+.feat p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:780px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap" id="features" style="padding-block:clamp(48px,7vw,96px)">
+  <h2>Built for how researchers actually read</h2>
+  <div class="feat">
+    <div><b>Several interests at once</b><p>Your profile keeps separate interest clusters, so mitochondrial dynamics and CRISPR methods don't blur into one vague average.</p></div>
+    <div><b>"Why this paper?" on every card</b><p>Every recommendation says why it's there: the interest it matches, or the saved paper it cites. You never get a black-box feed.</p></div>
+    <div><b>Wildcards from next door</b><p>A small share of cards come from adjacent fields on purpose. That's where the unexpected connections come from.</p></div>
+    <div><b>Fresh preprints daily</b><p>New bioRxiv and PubMed papers in your topics land in your feed the day they appear.</p></div>
+    <div><b>Find your collaborators</b><p>Researchers whose libraries overlap with yours, or who attack your question with different methods. Matches are shown only when both sides opt in.</p></div>
+    <div><b>Your library, exportable</b><p>Saved papers sync to Zotero or export as BibTeX whenever you're ready to write.</p></div>
+  </div>
+</section>
+
+<style>
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.badges{display:grid;gap:12px}
+.bd{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bd i{width:14px;height:14px;border-radius:50%;flex:none}
+.bd b{display:block}.bd span{color:var(--mute);font-size:15px}
+@media(max-width:780px){.access{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="access"><div class="wrap access">
+  <div><h2>See what you can actually read</h2><p class="lede">Science Inspect finds legal open-access copies first, then routes you through your own institution's library login. Each card shows its access status up front, so you don't hit a paywall after you click.</p></div>
+  <div class="badges">
+    <div class="bd"><i style="background:var(--ok)"></i><div><b>Free to read</b><span>Open access, preprint, or PubMed Central copy</span></div></div>
+    <div class="bd"><i style="background:var(--save)"></i><div><b>Through your institution</b><span>Opens via your library's own sign-in</span></div></div>
+    <div class="bd"><i style="background:var(--mute)"></i><div><b>Paywalled</b><span>One tap to request a copy from the author</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding-block:clamp(48px,7vw,96px)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.err{color:var(--read);font-size:14px;min-height:1.2em;margin:0}
+.ok{background:var(--soft);border-radius:14px;padding:20px}
+@media(max-width:780px){.wl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap wl" id="waitlist">
+  <div><h2>Get early access</h2><p class="lede">We're starting with biomedical researchers. Join the waitlist and we'll let you know when the beta opens for your field.</p></div>
+  <div id="wlbox">
+    <form id="wf" novalidate>
+      <label>Email<input id="em" type="email" autocomplete="email" placeholder="you@university.edu"></label>
+      <label>Field<select id="fd"><option value="">Choose your field</option><option>Cell & molecular biology</option><option>Neuroscience</option><option>Ophthalmology & vision</option><option>Genetics & genomics</option><option>Stem cells & regenerative medicine</option><option>Other life sciences</option></select></label>
+      <label>Role<select id="rl"><option>Graduate student</option><option>Postdoc</option><option>Principal investigator</option><option>Research staff</option><option>Industry scientist</option></select></label>
+      <p class="err" id="er" role="alert"></p>
+      <button class="btn pri" type="submit" style="justify-self:start;cursor:pointer">Join the waitlist</button>
+      <p style="margin:0;font-size:13px;color:var(--mute)">Mock form: nothing is sent anywhere yet.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
+</style>
+<footer class="wrap"><span>© 2026 Science Inspect (mock site)</span><span>Paper data in the prototype comes from PubMed.</span><a href="app.html">Open the prototype</a></footer>
+
+<script>
+{
+const f = document.getElementById('wf'), er = document.getElementById('er');
+['em', 'fd'].forEach(id => document.getElementById(id).addEventListener('input', () => er.textContent = ''));
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('em').value.trim(), fd = document.getElementById('fd').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { er.textContent = 'Enter a valid email address.'; return; }
+  if (!fd) { er.textContent = 'Choose your field.'; return; }
+  const box = document.getElementById('wlbox');
+  box.innerHTML = '<div class="ok"><b>You\'re on the list.</b><p style="margin:6px 0 0;color:var(--mute)">This is a mock: your details stayed in this browser. Meanwhile, try the prototype.</p><p style="margin:14px 0 0"><a class="btn pri" href="app.html">Open the app →</a></p></div>';
+});
+}
+</script>
+</body></html>
