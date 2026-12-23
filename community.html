@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Inspect community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm professional network for scientists, warmer than LinkedIn, less noisy than Instagram.
+   IDEA: a department hallway: the bulletin board (feed), the lab door plaques (lab pages), the family photo (tree).
+   PICTURE: the research family tree, drawn as a real genealogy with generations stacked top to bottom.
+   COLOUR and TYPE: same system as the app: white and ink, ultramarine for people links, green for new arrivals.
+   LAYOUT: tab bar, then a main column with a right rail; stacks under 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e14);--card:light-dark(#fff,#161823);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5b66,#a3a1b0);--line:light-dark(#e3e1ea,#2a2c3a);--soft:light-dark(#f4f3f8,#1c1e2b);--save:light-dark(#1d2bd8,#7d87ff);--read:light-dark(#d4002a,#ff5c72);--ok:light-dark(#0b7a4f,#4fd39a);--amb:light-dark(#9a5b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--save)}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--save);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+header h1{margin:0;font:800 28px/1 Archivo;font-stretch:118%}header h1 a{color:inherit;text-decoration:none}
+header .mock{font-size:13px;color:var(--mute);background:var(--soft);padding:4px 10px;border-radius:99px}
+nav.tabs{max-width:1180px;margin:14px auto 0;padding:0 max(4vw,16px);display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs a{flex:none;padding:10px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+</style>
+<header><h1><a href="index.html">Science Inspect</a></h1><span class="mock">Sample community: every person, lab and post here is made up</span></header>
+<nav class="tabs" aria-label="Community sections"><a href="#feed">Feed</a><a href="#lab-okafor">Lab page</a><a href="#p-you">Your profile</a><a href="#tree">Research family tree</a><a href="app.html">Paper swipe →</a></nav>
+
+<style>
+.wrap{max-width:1180px;margin:auto;padding:22px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,36px)}
+.wrap.full{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
+.av.lg{width:84px;height:84px;font-size:28px}
+.who{display:flex;gap:12px;align-items:center}
+.who b a{color:var(--ink);text-decoration:none}.who b a:hover{text-decoration:underline}
+.sm{font-size:14px;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.chip.talk{color:var(--save);background:color-mix(in srgb,var(--save) 12%,transparent)}
+.chip.paper{color:var(--read);background:color-mix(in srgb,var(--read) 11%,transparent)}
+.chip.news,.chip.new{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.chip.hire{color:var(--amb);background:color-mix(in srgb,var(--amb) 14%,transparent)}
+.btn{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.btn.pri{background:var(--save);border-color:var(--save);color:#fff}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2.sec{font:800 22px/1.1 Archivo;font-stretch:112%;margin:0 0 12px}
+.rail h3{margin:0 0 10px;font:700 16px Archivo;font-stretch:110%}
+.rail .box+.box{margin-top:16px}
+.rl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.rl:first-of-type{border-top:0}
+.rl .av{width:34px;height:34px;font-size:12px}.rl div{flex:1}.rl .btn{min-height:34px;padding:0 12px;font-size:13px}
+</style>
+<div id="view"></div>
+
+<style>
+.post{display:grid;gap:10px}.feed{display:grid;gap:14px}
+.post p{margin:0}
+.evt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.evt .d{text-align:center;min-width:48px;font:800 20px/1 Archivo}.evt .d small{display:block;font:600 11px Archivo;color:var(--read);text-transform:none}
+.pp{border-left:3px solid var(--read);padding:4px 0 4px 12px;font-family:Spectral,serif;font-weight:600;font-size:17px;line-height:1.3}
+.acts2{display:flex;gap:6px;flex-wrap:wrap}.acts2 button{border:0;background:none;color:var(--mute);font-size:14px;padding:6px 8px;border-radius:8px;min-height:36px}.acts2 button:hover{background:var(--soft)}
+.acts2 button[aria-pressed=true]{color:var(--save)}
+.compose{display:grid;gap:10px}
+.compose textarea,.compose select,.compose input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);width:100%}
+.compose textarea{min-height:74px;resize:vertical}
+.crow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.crow select{width:auto}
+.err{color:var(--read);font-size:14px;margin:0;min-height:1.1em}
+</style>
+
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:18px}
+.hero h2{margin:0;font:800 clamp(26px,3.4vw,36px)/1.05 Archivo;font-stretch:112%}
+@media(max-width:600px){.hero{grid-template-columns:auto minmax(0,1fr)}.hero .btn{grid-column:1/-1;justify-self:start}}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mem{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.mem a{color:var(--ink);font-weight:600;text-decoration:none}.mem a:hover{text-decoration:underline}
+.sect{margin-top:26px}
+.plist{list-style:none;margin:0;padding:0}.plist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.plist .t{font-family:Spectral,serif;font-weight:600;font-size:17px}
+</style>
+
+<style>
+.treebox{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-x:auto}
+.treebox svg{display:block;min-width:720px;width:100%;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:26px;height:0;border-top:2.5px solid var(--ink);vertical-align:middle;margin-right:6px}
+.legend i.c{border-top:2.5px dashed var(--save)}
+.node{cursor:pointer}.node:focus{outline:none}.node:focus-visible rect{stroke:var(--save);stroke-width:3}
+.tnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.tnote div{border-top:3px solid var(--ink);padding-top:10px}.tnote b{display:block;font:700 17px Archivo;margin-bottom:4px}.tnote p{margin:0;color:var(--mute);font-size:15px}
+</style>
+
+<script>
+{
+const COL = ['#1d2bd8', '#0b7a4f', '#b03a7a', '#9a5b00', '#3d6f9e', '#6a4fc8', '#c0392b', '#2b7a78', '#7a6a20', '#5d5b66'];
+// Sample data. All people, labs and institutions are fictional.
+const LABS = {
+  okafor: { name: 'Okafor Lab', inst: 'Harbor University School of Medicine', pi: 'okafor', blurb: 'Mitochondrial dynamics in retinal neurons, using human iPSC models and CRISPR reporters.', areas: ['Mitochondrial dynamics', 'Retinal ganglion cells', 'iPSC models', 'CRISPR knock-ins'], followers: 412 },
+  lindqvist: { name: 'Lindqvist Lab', inst: 'Northfield Institute', pi: 'lindqvist', blurb: 'Membrane remodeling and organelle contact sites.', areas: ['Organelle contacts', 'Cryo-ET'], followers: 958 },
+  ramos: { name: 'Ramos Lab', inst: 'Harbor University', pi: 'ramos', blurb: 'Microglia in neurodegeneration.', areas: ['Microglia', 'Neuroinflammation'], followers: 630 },
+};
+const P = {
+  you: { name: 'You', role: 'MS student, research assistant', lab: 'okafor', joined: '2025-06', interests: ['OPA1', 'iPSC-derived RGCs', 'CRISPR reporters'] },
+  okafor: { name: 'Dr. Ama Okafor', role: 'Principal investigator', lab: 'okafor', interests: ['Mitochondrial fusion', 'Optic neuropathy'] },
+  chen: { name: 'Dr. Wei Chen', role: 'Postdoc', lab: 'okafor', joined: '2023-02', interests: ['Live imaging', 'Mitochondrial DNA'] },
+  silva: { name: 'Marta Silva', role: 'PhD student', lab: 'okafor', joined: '2022-09', interests: ['RGC differentiation'] },
+  park: { name: 'Jun Park', role: 'Research technician', lab: 'okafor', joined: '2026-11', interests: ['Cell culture', 'Flow cytometry'], isNew: true },
+  adeyemi: { name: 'Tolu Adeyemi', role: 'Rotation student', lab: 'okafor', joined: '2026-12', interests: ['Microglia'], isNew: true },
+  lindqvist: { name: 'Prof. Erik Lindqvist', role: 'Principal investigator', lab: 'lindqvist', interests: ['Membrane biology'] },
+  hartmann: { name: 'Prof. Greta Hartmann', role: 'Emerita professor', lab: null, inst: 'Northfield Institute', interests: ['Cell biology'] },
+  ramos: { name: 'Dr. Luis Ramos', role: 'Principal investigator', lab: 'ramos', interests: ['Microglia'] },
+  noor: { name: 'Dr. Sana Noor', role: 'Assistant professor', lab: null, inst: 'Westbrook College', interests: ['Mitophagy'] },
+  kim: { name: 'Hana Kim', role: 'Undergraduate researcher', lab: 'okafor', joined: '2026-01', interests: ['Western blots'] },
+  diaz: { name: 'Leo Diaz', role: 'High school intern', lab: 'okafor', joined: '2026-07', interests: ['Microscopy'] },
+};
+Object.keys(P).forEach((id, i) => { P[id].id = id; P[id].c = COL[i % COL.length]; });
+// mentor -> trainee edges; collab edges are dashed
+const EDGES = [
+  ['hartmann', 'lindqvist', 'PhD advisor'], ['hartmann', 'noor', 'PhD advisor'],
+  ['lindqvist', 'okafor', 'PhD advisor'], ['lindqvist', 'ramos', 'Postdoc mentor'],
+  ['okafor', 'you', 'Research advisor'], ['okafor', 'chen', 'Postdoc mentor'], ['okafor', 'silva', 'PhD advisor'],
+  ['you', 'kim', 'Mentored'], ['you', 'diaz', 'Mentored'],
+];
+const COLLAB = [['chen', 'you', 'Bench mentor'], ['you', 'ramos', 'Co-author, 2026'], ['you', 'noor', 'Collaborator']];
+
+const KEY = 'tsi-community-v1';
+let ST = { posts: [], likes: {}, follow: { okafor: true }, connect: {} };
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.likes) ST = j; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+
+const SEED = [
+  { id: 's1', by: 'chen', type: 'talk', when: '2027-01-14', text: 'Giving the departmental seminar on live imaging of mitochondrial fusion in human RGCs. Come by if you are around!', evt: { title: 'Seeing fusion happen: live imaging in iPSC-derived RGCs', where: 'Smith Auditorium, Harbor University · 12:00' }, likes: 23, comments: 4 },
+  { id: 's2', by: 'okafor', type: 'news', when: '2026-12-18', text: 'Please welcome Jun Park (research technician) and Tolu Adeyemi (rotation student) to the lab!', likes: 41, comments: 9 },
+  { id: 's3', by: 'silva', type: 'paper', when: '2026-12-10', text: 'Our preprint is out. Two years of differentiation protocol tweaks in one figure.', paper: 'A faster route to mature retinal ganglion cells from human iPSCs', likes: 57, comments: 12 },
+  { id: 's4', by: 'ramos', type: 'hire', when: '2026-12-05', text: 'We are hiring a postdoc to study microglia–neuron crosstalk in glaucoma models. DM me or see our lab page.', likes: 19, comments: 3 },
+  { id: 's5', by: 'noor', type: 'talk', when: '2027-02-03', text: 'Poster at the Gordon conference on mitochondria. Happy to chat about mitophagy reporters.', evt: { title: 'Poster 112: A dual-color mitophagy reporter', where: 'Ventura, CA · Session 2' }, likes: 8, comments: 1 },
+];
+const TYPES = { talk: 'Talk', paper: 'Paper', news: 'Lab news', hire: 'Hiring', poster: 'Poster' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini = n => n.replace(/^(Dr\.|Prof\.)\s*/, '').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const av = (p, cls = '') => `<span class="av ${cls}" style="background:${p.c}" aria-hidden="true">${esc(p.id === 'you' ? 'You' : ini(p.name))}</span>`;
+const plink = p => `<a href="#p-${p.id}">${esc(p.name)}</a>`;
+const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const V = document.getElementById('view');
+
+function rail() {
+  const sugg = ['ramos', 'noor', 'lindqvist'].map(id => P[id]);
+  const labs = ['lindqvist', 'ramos'];
+  return `<aside class="rail"><div class="box"><h3>People you may know</h3>${sugg.map(p => `<div class="rl">${av(p)}<div><b>${plink(p)}</b><div class="sm">${esc(why(p.id))}</div></div><button class="btn" data-conn="${p.id}" aria-pressed="${!!ST.connect[p.id]}">${ST.connect[p.id] ? 'Requested' : 'Connect'}</button></div>`).join('')}</div>
+  <div class="box"><h3>Labs to follow</h3>${labs.map(l => `<div class="rl">${av(P[LABS[l].pi])}<div><b><a href="#lab-${l}">${esc(LABS[l].name)}</a></b><div class="sm">${esc(LABS[l].inst)}</div></div><button class="btn" data-follow="${l}" aria-pressed="${!!ST.follow[l]}">${ST.follow[l] ? 'Following' : 'Follow'}</button></div>`).join('')}</div></aside>`;
+}
+function why(id) {
+  const c = COLLAB.find(e => e[1] === id); if (c) return c[2];
+  const e = EDGES.find(e => e[1] === id && EDGES.some(f => f[1] === 'okafor' && f[0] === e[0])); if (e) return 'Academic sibling of your PI';
+  return 'In your research family tree';
+}
+
+function postHTML(x) {
+  const p = P[x.by], liked = !!ST.likes[x.id];
+  return `<article class="box post"><div class="who">${av(p)}<div><b>${plink(p)}</b> <span class="chip ${x.type === 'poster' ? 'talk' : x.type}">${TYPES[x.type]}</span><div class="sm">${esc(p.role)}${p.lab ? ' · ' + esc(LABS[p.lab].name) : ''} · ${fmt(x.when)}</div></div></div>
+  <p>${esc(x.text)}</p>
+  ${x.evt ? `<div class="evt"><div class="d">${new Date(x.when + 'T12:00:00').getDate()}<small>${new Date(x.when + 'T12:00:00').toLocaleDateString(undefined, { month: 'short' })}</small></div><div><b>${esc(x.evt.title)}</b><div class="sm">${esc(x.evt.where)}</div></div></div>` : ''}
+  ${x.paper ? `<div class="pp">${esc(x.paper)}</div>` : ''}
+  <div class="acts2"><button data-like="${x.id}" aria-pressed="${liked}">${liked ? "Liked" : "Like"} · ${x.likes + (liked ? 1 : 0)}</button><button>Comment · ${x.comments}</button>${x.paper ? '<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="app.html">Find related papers</a>' : ''}${x.evt ? '<button>Add to calendar</button>' : ''}</div></article>`;
+}
+
+function feed() {
+  const posts = [...ST.posts, ...SEED].sort((a, b) => (b.posted || b.when).localeCompare(a.posted || a.when));
+  V.className = 'wrap'; V.innerHTML = `<section><h2 class="sec">Your feed</h2>
+  <form class="box compose" id="cf" novalidate><div class="who">${av(P.you)}<b>Share an update</b></div>
+  <div class="crow"><select id="ct" aria-label="Post type">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><input id="cd" type="date" aria-label="Talk or event date" style="width:auto"></div>
+  <input id="ctitle" placeholder="Talk, poster or paper title (optional)" maxlength="160">
+  <textarea id="cx" placeholder="Giving a talk? New paper? Someone joined your lab?" maxlength="600"></textarea>
+  <p class="err" id="cerr"></p><div class="crow"><button class="btn pri" type="submit">Post</button><span class="sm">Posts stay in this browser in the mock.</span></div></form>
+  <div class="feed" style="margin-top:14px">${posts.map(postHTML).join('')}</div></section>${rail()}`;
+  document.getElementById('cf').onsubmit = e => {
+    e.preventDefault();
+    const t = document.getElementById('ct').value, x = document.getElementById('cx').value.trim(), ti = document.getElementById('ctitle').value.trim(), d = document.getElementById('cd').value;
+    if (!x) { document.getElementById('cerr').textContent = 'Write something first.'; return; }
+    if ((t === 'talk' || t === 'poster') && !d) { document.getElementById('cerr').textContent = 'Add the date of your talk or poster.'; return; }
+    const now = new Date(); const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const post = { id: 'u' + Date.now(), by: 'you', type: t, when: d || today, posted: '9999-' + Date.now(), text: x, likes: 0, comments: 0 };
+    if ((t === 'talk' || t === 'poster') && ti) post.evt = { title: ti, where: 'Details in post' };
+    if (t === 'paper' && ti) post.paper = ti;
+    ST.posts.unshift(post); save(); feed();
+  };
+}
+
+function lab(id) {
+  const L = LABS[id]; if (!L) return feed();
+  const mem = Object.values(P).filter(p => p.lab === id);
+  const pi = P[L.pi];
+  const alumni = EDGES.filter(e => e[0] === L.pi && P[e[1]].lab !== id).map(e => P[e[1]]);
+  const talks = SEED.filter(x => P[x.by].lab === id && (x.type === 'talk' || x.type === 'paper'));
+  V.className = 'wrap'; V.innerHTML = `<section>
+  <div class="hero">${av(pi, 'lg')}<div><h2>${esc(L.name)}</h2><div class="sm">${esc(L.inst)} · PI ${plink(pi)} · ${(L.followers + (ST.follow[id] ? 1 : 0)).toLocaleString()} followers</div><div class="tags">${L.areas.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div></div>
+  <button class="btn ${ST.follow[id] ? '' : 'pri'}" data-follow="${id}" aria-pressed="${!!ST.follow[id]}">${ST.follow[id] ? 'Following' : 'Follow lab'}</button></div>
+  <p style="margin:0;max-width:65ch">${esc(L.blurb)}</p>
+  <div class="sect"><h2 class="sec">People</h2><div class="grid">${mem.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)).map(p => `<div class="mem">${av(p)}<div><a href="#p-${p.id}">${esc(p.name)}</a> ${p.isNew ? '<span class="chip new">New</span>' : ''}<div class="sm">${esc(p.role)}${p.joined ? ' · since ' + esc(p.joined.slice(0, 4)) : ''}</div></div></div>`).join('')}</div></div>
+  ${talks.length ? `<div class="sect"><h2 class="sec">Recent talks and papers</h2><div class="feed">${talks.map(postHTML).join('')}</div></div>` : ''}
+  ${alumni.length ? `<div class="sect"><h2 class="sec">Lab alumni</h2><div class="grid">${alumni.map(p => `<div class="mem">${av(p)}<div><a href="#p-${p.id}">${esc(p.name)}</a><div class="sm">${esc(p.role)}</div></div></div>`).join('')}</div></div>` : ''}
+  </section>${rail()}`;
+}
+
+function person(id) {
+  const p = P[id]; if (!p) return feed();
+  const mentors = EDGES.filter(e => e[1] === id).map(e => [P[e[0]], e[2]]);
+  const trainees = EDGES.filter(e => e[0] === id).map(e => [P[e[1]], e[2]]);
+  const collab = COLLAB.filter(e => e[0] === id || e[1] === id).map(e => [P[e[0] === id ? e[1] : e[0]], e[2]]);
+  const posts = [...ST.posts, ...SEED].filter(x => x.by === id);
+  const rel = list => list.map(([q, r]) => `<div class="mem">${av(q)}<div><a href="#p-${q.id}">${esc(q.name)}</a><div class="sm">${esc(r)}</div></div></div>`).join('');
+  V.className = 'wrap'; V.innerHTML = `<section>
+  <div class="hero">${av(p, 'lg')}<div><h2>${esc(p.name)}</h2><div class="sm">${esc(p.role)}${p.lab ? ` · <a href="#lab-${p.lab}">${esc(LABS[p.lab].name)}</a>, ${esc(LABS[p.lab].inst)}` : p.inst ? ' · ' + esc(p.inst) : ''}</div><div class="tags">${p.interests.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div></div>
+  ${id === 'you' ? '<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="#tree">See your family tree</a>' : `<button class="btn ${ST.connect[id] ? '' : 'pri'}" data-conn="${id}" aria-pressed="${!!ST.connect[id]}">${ST.connect[id] ? 'Requested' : 'Connect'}</button>`}</div>
+  ${mentors.length ? `<div class="sect"><h2 class="sec">Trained with</h2><div class="grid">${rel(mentors)}</div></div>` : ''}
+  ${trainees.length ? `<div class="sect"><h2 class="sec">Mentored</h2><div class="grid">${rel(trainees)}</div></div>` : ''}
+  ${collab.length ? `<div class="sect"><h2 class="sec">Worked with</h2><div class="grid">${rel(collab)}</div></div>` : ''}
+  ${posts.length ? `<div class="sect"><h2 class="sec">Updates</h2><div class="feed">${posts.map(postHTML).join('')}</div></div>` : ''}
+  </section>${rail()}`;
+}
+
+function tree() {
+  // generations relative to "you": walk mentor edges up and trainee edges down
+  const gen = { you: 0 }, q = ['you'];
+  while (q.length) { const id = q.shift();
+    EDGES.forEach(([a, b]) => { if (b === id && gen[a] === undefined) { gen[a] = gen[id] - 1; q.push(a); } if (a === id && gen[b] === undefined) { gen[b] = gen[id] + 1; q.push(b); } }); }
+  // fix generation of people reachable by two paths: a mentor sits one above their highest trainee
+  for (let k = 0; k < 4; k++) EDGES.forEach(([a, b]) => { if (gen[a] !== undefined && gen[b] !== undefined && gen[a] >= gen[b]) gen[a] = gen[b] - 1; });
+  COLLAB.forEach(([a, b]) => { if (gen[b] === undefined) gen[b] = gen[a]; });
+  const rows = {}; Object.entries(gen).forEach(([id, g]) => (rows[g] = rows[g] || []).push(id));
+  const gs = Object.keys(rows).map(Number).sort((a, b) => a - b);
+  const W = 960, RH = 120, NW = 150, NH = 54, top = 52, L0 = 190;
+  const pos = {};
+  gs.forEach((g, gi) => { const r = rows[g].sort((a, b) => a === 'you' ? -1 : b === 'you' ? 1 : 0); r.forEach((id, i) => pos[id] = { x: L0 + ((W - L0 - 20) / (r.length + 1)) * (i + 1), y: top + gi * RH }); });
+  const H = top + gs.length * RH;
+  const label = g => ({ '-3': 'Great-grandparents', '-2': 'Academic grandparents', '-1': "Your PI's generation", '0': 'You & lab siblings', '1': 'Your trainees' })[g] || (g < 0 ? 'Earlier ancestors' : 'Their trainees');
+  const path = (a, b, dash) => { const A = pos[a], B = pos[b]; if (A.y === B.y) { const y = A.y + NH / 2 + 14; return `<path d="M${A.x} ${A.y + NH / 2}C${A.x} ${y + 20} ${B.x} ${y + 20} ${B.x} ${B.y + NH / 2}" fill="none" stroke="var(--save)" stroke-width="2" stroke-dasharray="6 5"/>`; }
+    const y1 = A.y + NH / 2, y2 = B.y - NH / 2, m = (y1 + y2) / 2; return `<path d="M${A.x} ${y1}C${A.x} ${m} ${B.x} ${m} ${B.x} ${y2}" fill="none" stroke="${dash ? 'var(--save)' : 'var(--ink)'}" stroke-width="2" ${dash ? 'stroke-dasharray="6 5"' : ''} opacity=".75"/>`; };
+  const nodes = Object.keys(pos).map(id => { const p = P[id], { x, y } = pos[id], me = id === 'you';
+    return `<g class="node" tabindex="0" role="link" aria-label="${esc(p.name)}, open profile" data-go="${id}"><rect x="${x - NW / 2}" y="${y - NH / 2}" width="${NW}" height="${NH}" rx="12" fill="${me ? p.c : 'var(--card)'}" stroke="${me ? p.c : 'var(--line)'}" stroke-width="1.5"/>
+    <circle cx="${x - NW / 2 + 22}" cy="${y}" r="13" fill="${me ? '#fff' : p.c}"/><text x="${x - NW / 2 + 22}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${me ? p.c : '#fff'}">${esc(me ? 'You' : ini(p.name))}</text>
+    <text x="${x - NW / 2 + 42}" y="${y - 3}" font-size="13" font-weight="700" fill="${me ? '#fff' : 'var(--ink)'}">${esc(p.name.replace(/^(Prof\.|Dr\.)\s*/, '').slice(0, 16))}</text>
+    <text x="${x - NW / 2 + 42}" y="${y + 14}" font-size="11" fill="${me ? '#fff' : 'var(--mute)'}">${esc(p.role.slice(0, 18))}</text></g>`; }).join('');
+  const glabels = gs.map((g, gi) => `<text x="14" y="${top + gi * RH + 4}" font-size="12" font-weight="600" fill="var(--mute)">${label(g)}</text>`).join('');
+  V.className = 'wrap full'; V.innerHTML = `<section><h2 class="sec">Your research family tree</h2>
+  <p class="sm" style="margin:-4px 0 14px;max-width:70ch">Who trained whom, three generations up and one down. Click anyone to open their page. Each mentor link is added only when both people confirm it.</p>
+  <div class="treebox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Research family tree with mentors above, you and lab siblings in the middle, trainees below" font-family="Archivo, system-ui, sans-serif">${glabels}${EDGES.filter(([a, b]) => pos[a] && pos[b]).map(([a, b]) => path(a, b, false)).join('')}${COLLAB.filter(([a, b]) => pos[a] && pos[b]).map(([a, b]) => path(a, b, true)).join('')}${nodes}</svg></div>
+  <div class="legend"><span><i></i>Mentor → trainee</span><span><i class="c"></i>Collaborator or bench mentor</span></div>
+  <div class="tnote"><div><b>${Object.keys(gen).filter(id => gen[id] < 0).length} academic ancestors</b><p>Your PI's own advisor, Prof. Erik Lindqvist, links you to the Lindqvist and Ramos labs.</p></div>
+  <div><b>Academic cousins</b><p>Dr. Luis Ramos trained with your PI's advisor, so his lab is a natural first contact for microglia questions.</p></div>
+  <div><b>Your own branch</b><p>${EDGES.filter(e => e[0] === 'you').length} trainees so far. Students you teach can add you as a mentor, and you approve it.</p></div></div></section>`;
+  V.querySelectorAll('[data-go]').forEach(n => { const go = () => location.hash = 'p-' + n.dataset.go; n.onclick = go; n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+}
+
+function route() {
+  const h = location.hash.slice(1) || 'feed';
+  if (h.startsWith('lab-')) lab(h.slice(4)); else if (h.startsWith('p-')) person(h.slice(2)); else if (h === 'tree') tree(); else feed();
+  const cur = h.startsWith('lab-') ? '#lab-okafor' : h === 'p-you' ? '#p-you' : h === 'tree' ? '#tree' : h.startsWith('p-') ? null : '#feed';
+  document.querySelectorAll('nav.tabs a').forEach(a => a.getAttribute('href') === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+}
+V.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.like) { ST.likes[b.dataset.like] = !ST.likes[b.dataset.like]; save(); route(); }
+  else if (b.dataset.follow) { ST.follow[b.dataset.follow] = !ST.follow[b.dataset.follow]; save(); route(); }
+  else if (b.dataset.conn) { ST.connect[b.dataset.conn] = !ST.connect[b.dataset.conn]; save(); route(); }
+});
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body></html>
