@@ -73,6 +73,11 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 .go{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
 .go .pri{background:var(--save);border-color:var(--save);color:#fff}
 .err{color:var(--read);font-size:14px;margin:0;min-height:1.2em}
+.card.open{overflow:auto}.card.open .tldr,.card.open h2{-webkit-line-clamp:unset;display:block}
+.more{display:none;font-size:14px}.card.open .more{display:block}.more a{color:var(--save)}
+.mini{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.mini button{border:0;background:none;color:var(--mute);font-size:13px;padding:6px 0;min-height:32px;text-decoration:underline}
+.mini button:hover{color:var(--ink)}
+.tap{font-size:12px;color:var(--mute)}
 .conn{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--mute)}
 </style>
 <main>
@@ -103,10 +108,16 @@ aside .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
 .reset{margin-top:16px;border:1px solid var(--line);background:none;border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;color:var(--mute)}
 .blk{margin-bottom:24px}
 .credit{font-size:12px;color:var(--mute);margin-top:18px}
+.sig{display:grid;grid-template-columns:minmax(0,1fr) 110px 34px;gap:4px 10px;align-items:center;font-size:14px;padding:5px 0}
+.sig .bar i.neg{background:var(--read)}.sig b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:13px;color:var(--mute)}
+.lrn h4{margin:14px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 4px 3px 10px;border-radius:99px;background:var(--soft);margin:3px 4px 0 0}
+.pill button{border:0;background:none;color:var(--save);font-size:12px;padding:2px 6px;text-decoration:underline}
 </style>
 <aside aria-label="What the engine has learned">
   <div class="stats"><div><b id="nSeen">0</b><span>seen</span></div><div><b id="nSaved">0</b><span>saved</span></div><div><b id="nRate">–</b><span>save rate</span></div></div>
   <div class="blk"><h3>Your research profile</h3><p class="sub">Separate interest clusters, so one topic doesn't wash out another. Bars show how strongly each one pulls the feed.</p><div id="clusters"></div></div>
+  <div class="blk lrn"><h3>What your feed has learned</h3><p class="sub">Learned from how you react to each card: how long you look, what you open, save or skip. Each bar is how much that signal now counts for you.</p><div id="learned"></div></div>
   <div class="blk"><h3>Library</h3><p class="sub">Saved papers, with "Read now" ones first.</p><ul class="lib" id="lib"></ul></div>
   <button class="reset" id="bReset">Start over</button>
   <p class="credit" id="credit"></p>
@@ -133,10 +144,13 @@ let API = '';
 try { API = localStorage.getItem('tsi-api') || ''; } catch (e) {}
 API = (API || window.TSI_API || '').replace(/\/+$/, '');
 
-function fresh(mode) { return { mode, started: false, clusters: [], seen: [], saved: [], passed: [], read: [], recent: [], topics: [], offsets: {}, keep: {} }; }
+const FEAT = ['Baseline', 'Matches your interests', 'Like what you saved recently', 'Close to your library', 'Newer papers', 'Free to read', 'Authors you save', 'Highly cited', 'Kinds of suggestions you save', 'Too similar to the last cards'];
+const W0 = [-1.2, 3, 1.2, 1.5, 0.6, 0.4, 1.5, 0.3, 0.8, -2];
+function fresh(mode) { return { mode, started: false, clusters: [], seen: [], saved: [], passed: [], read: [], recent: [], topics: [], offsets: {}, keep: {}, w: W0.slice(), auth: {}, srcStat: {}, short: null, mute: [] }; }
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S || !S.seen) S = fresh(API ? 'live' : 'demo');
 if (S.mode === 'live' && !API) S = fresh('demo');
+S = Object.assign(fresh(S.mode), S); if (!Array.isArray(S.w) || S.w.length !== W0.length) S.w = W0.slice();
 for (const id in (S.keep || {})) DB[id] = S.keep[id];
 const live = () => S.mode === 'live';
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -203,24 +217,32 @@ function update(p, w) {
   if (S.clusters.length > 6) { S.clusters.sort((a, b) => b.s - a.s); S.clusters.length = 6; }
 }
 
-function parts(p) {
-  const maxS = Math.max(...S.clusters.map(k => k.s), 1);
+const sig = z => 1 / (1 + Math.exp(-z));
+const authorsOf = p => String(p.authors || '').split(/\s*(?:…|\.\.\.)\s*/).map(a => a.trim()).filter(Boolean);
+function feats(c) {
+  const p = c.p, maxS = Math.max(...S.clusters.map(k => k.s), 1);
+  // SPECTER2 similarities sit in a narrow high band; stretch them so the weights mean the same in both modes
+  const st = x => live() ? Math.max(0, (x - 0.6) / 0.4) : Math.max(0, x);
   let sim = 0, ck = null;
   S.clusters.forEach(k => { const v = dot(k.c, p.v) * (0.6 + 0.4 * k.s / maxS); if (v > sim) { sim = v; ck = k; } });
   let link = 0, lp = null;
   S.saved.forEach(id => { const q = DB[id]; if (!q) return; const v = dot(q.v, p.v); if (v > link) { link = v; lp = q; } });
+  const recent = S.short ? st(dot(S.short, p.v)) : 0;
   const rec = Math.min(1, Math.max(0, ((p.year || 2010) - 2010) / 16));
-  const dup = Math.max(0, ...S.recent.map(id => DB[id] ? dot(DB[id].v, p.v) : 0));
   const free = p.pmc || p.pdf ? 1 : 0;
-  // SPECTER2 similarities sit in a narrow high band; stretch them so the weights mean the same in both modes
-  const st = x => live() ? Math.max(0, (x - 0.6) / 0.4) : x;
-  const score = 0.55 * st(sim) + 0.12 * rec + 0.08 * free + 0.15 * (st(link) > 0.45 ? st(link) : 0) - 0.2 * st(dup);
-  return { sim: st(sim), ck, link: st(link), lp, score };
+  let au = 0, topA = null; authorsOf(p).forEach(a => { const v = S.auth[a] || 0; au += v; if (v > 0 && (!topA || v > S.auth[topA])) topA = a; });
+  const auth = Math.max(-1, Math.tanh(au / 2));
+  const cites = Math.min(1, Math.log10(1 + (p.cites || 0)) / 4);
+  const ss = S.srcStat[c.src] || [1, 1], srcRate = ss[0] / (ss[0] + ss[1]);
+  const dup = st(Math.max(0, ...S.recent.map(id => DB[id] ? dot(DB[id].v, p.v) : 0)));
+  const f = [1, st(sim), recent, st(link), rec, free, auth, cites, srcRate, dup];
+  return { f, ck, lp, topA, sim: st(sim), link: st(link), score: sig(dot(S.w, f)) };
 }
 
 function candidates() {
-  if (!live()) return P.filter(p => !S.seen.includes(p.id)).map(p => ({ p, src: 'corpus' }));
-  return pool.filter(x => !S.seen.includes(x.id) && DB[x.id]).map(x => ({ p: DB[x.id], src: x.src, from: x.from }));
+  const ok = p => !S.mute.includes(p.topic);
+  if (!live()) return P.filter(p => !S.seen.includes(p.id) && ok(p)).map(p => ({ p, src: 'corpus' }));
+  return pool.filter(x => !S.seen.includes(x.id) && DB[x.id] && ok(DB[x.id])).map(x => ({ p: DB[x.id], src: x.src, from: x.from }));
 }
 
 function pick() {
@@ -233,7 +255,7 @@ function pick() {
     const c = cands.filter(x => x.p.topic === ts[0]); const x = c[Math.floor(Math.random() * c.length)];
     return { ...x, why: 'Calibrating: showing a spread of fields until you save something', wild: false };
   }
-  const scored = cands.map(c => ({ ...c, x: parts(c.p) })).sort((a, b) => b.x.score - a.x.score);
+  const scored = cands.map(c => ({ ...c, x: feats(c) })).sort((a, b) => b.x.score - a.x.score);
   if (S.seen.length > 2 && Math.random() < 0.15 && scored.length > 6) {
     const ex = scored.filter(c => c.src === 'explore');
     const lower = ex.length ? ex : scored.slice(Math.floor(scored.length / 2));
@@ -242,14 +264,22 @@ function pick() {
   }
   const c = scored[0], x = c.x, p = c.p;
   const from = c.from && DB[c.from] ? `<b>${esc(short(DB[c.from].title, 70))}</b>` : '';
+  // explain with the signal that contributed most to this card's score
+  const contrib = x.f.map((v, i) => i === 0 || i === 9 ? -Infinity : S.w[i] * v);
+  const top = contrib.indexOf(Math.max(...contrib));
   let why;
   if (c.src === 'refs' && from) why = `Foundational: cited by ${from}, which you saved`;
   else if (c.src === 'cites' && from) why = `Follow-up: builds on ${from}, which you saved`;
-  else if (x.link > 0.5 && x.lp) why = `Close to <b>${esc(short(x.lp.title, 70))}</b> in your library`;
-  else why = `Matches your <b>${esc(labelOf(x.ck))}</b> interest (${Math.round(Math.min(1, x.sim) * 100)}% fit)`;
-  if (c.src === 'rec') why += ' · new in your area';
+  else if (top === 6 && x.topA) why = `By an author you keep saving: <b>${esc(x.topA)}</b>`;
+  else if (top === 2) why = `Like what you've been saving lately`;
+  else if (top === 3 && x.lp) why = `Close to <b>${esc(short(x.lp.title, 70))}</b> in your library`;
+  else if (top === 8 && c.src === 'rec') why = `Recommended from your saves`;
+  else if (top === 7 && p.cites) why = `Highly cited in your area (${p.cites.toLocaleString()} citations)`;
+  else why = `Matches your <b>${esc(x.ck ? labelOf(x.ck) : p.topic)}</b> interest`;
+  if (c.src === 'rec' && top !== 8) why += ' · new in your area';
   else if (p.year >= 2025) why += ' · recent';
   if (p.pmc || p.pdf) why += ' · free to read';
+  why += ` · <span title="The feed's predicted chance you'll save or read this">${Math.round(x.score * 100)}% match</span>`;
   return { ...c, why, wild: false };
 }
 
@@ -261,7 +291,8 @@ function cardHTML(c) {
   ${p.tldr ? `<p class="tldr"><small>TLDR</small>${esc(p.tldr)}</p>` : ''}
   <div class="meta">${esc(p.authors)}${p.nauth > 2 ? ` · ${p.nauth} authors` : ''}<br>${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>
   ${!p.tldr && tags.length ? `<div class="row">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
-  <div class="why">${c.why}</div>`;
+  <div class="more">${(p.tags || []).length ? `<div class="row" style="margin-bottom:8px">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<a href="${live() ? 'https://www.semanticscholar.org/paper/' + encodeURIComponent(p.id) : 'https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(p.id) + '/'}" target="_blank" rel="noopener">Open paper page</a>${p.pdf && /^https?:\/\//.test(p.pdf) ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div>
+  <div class="why">${c.why}<div class="mini"><button data-act="more">Show more like this</button><button data-act="notint">Not interested in ${esc(short(p.topic, 28))}</button><span class="tap">Tap the card for details</span></div></div>`;
 }
 
 const deck = $('deck');
@@ -278,8 +309,10 @@ function render() {
     const rt = $('retry'); if (rt) rt.onclick = () => { apiErr = ''; refill(); render(); };
     panel(); return;
   }
-  deck.innerHTML = `<div class="card under"></div><div class="card" id="top">${cardHTML(cur)}</div>`;
+  if (!cur.t0) cur.t0 = Date.now();
+  deck.innerHTML = `<div class="card under"></div><div class="card${cur.expanded ? ' open' : ''}" id="top">${cardHTML(cur)}</div>`;
   drag($('top'));
+  $('top').querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
   panel();
 }
 
@@ -345,13 +378,32 @@ async function start(topics) {
 function act(kind) {
   if (!cur) return;
   hist.push(JSON.stringify(S)); if (hist.length > 30) hist.shift();
-  const p = cur.p, w = { save: 1, read: 2, pass: -0.3 }[kind];
+  const p = cur.p, dwell = Math.min(60, (Date.now() - (cur.t0 || Date.now())) / 1000), opened = !!cur.expanded;
+  // turn the action plus how long you looked into a training label (y), how much to trust it (sw), and a profile nudge (cw)
+  let y, sw, cw;
+  if (kind === 'save') { y = 1; sw = dwell < 3 ? 1.3 : 1; cw = 1; }
+  else if (kind === 'read') { y = 1; sw = 1.5; cw = 2; }
+  else if (kind === 'more') { y = 1; sw = 1.2; cw = 1.2; }
+  else if (kind === 'notint') { y = 0; sw = 1.5; cw = -0.8; }
+  else if (opened || dwell > 8) { y = 0.4; sw = 0.7; cw = -0.05; }
+  else if (dwell < 1.5) { y = 0; sw = 1.3; cw = -0.5; }
+  else { y = 0; sw = 1; cw = -0.3; }
+  // online logistic regression: move each signal's weight toward what actually happened
+  const f = cur.x ? cur.x.f : feats(cur).f, pr = sig(dot(S.w, f)), g = 0.2 * sw * (y - pr);
+  S.w = S.w.map((w, i) => Math.max(-6, Math.min(6, w + g * f[i])));
+  S.w[9] = Math.min(0, S.w[9]);
+  // authors, kinds of suggestion, and a short-term "lately" profile
+  authorsOf(p).forEach(a => { S.auth[a] = (S.auth[a] || 0) + (y >= 0.9 ? 1 : kind === 'notint' ? -0.5 : (kind === 'pass' && dwell < 1.5) ? -0.3 : 0); });
+  const top = Object.entries(S.auth).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 200); S.auth = Object.fromEntries(top.filter(([, v]) => v));
+  const ss = S.srcStat[cur.src] || [1, 1]; S.srcStat[cur.src] = [ss[0] + y, ss[1] + 1 - y];
+  if (y >= 0.9) S.short = S.short ? round(norm(S.short.map((x, i) => 0.65 * x + 0.35 * p.v[i]))) : round(p.v);
+  if (kind === 'notint' && p.topic && !S.mute.includes(p.topic)) S.mute.push(p.topic);
   S.seen.push(p.id); S.recent = [p.id, ...S.recent].slice(0, 3);
-  if (kind === 'pass') S.passed.unshift(p.id);
-  else { S.saved.unshift(p.id); if (kind === 'read') S.read.unshift(p.id); if (live()) S.keep[p.id] = { ...p, v: round(p.v) }; }
-  update(p, w);
+  if (kind === 'pass' || kind === 'notint') S.passed.unshift(p.id);
+  else if (kind !== 'more') { S.saved.unshift(p.id); if (kind === 'read') S.read.unshift(p.id); if (live()) S.keep[p.id] = { ...p, v: round(p.v) }; }
+  update(p, cw);
   const el = $('top');
-  if (el) { el.style.transform = kind === 'save' ? 'translateX(130%) rotate(14deg)' : kind === 'pass' ? 'translateX(-130%) rotate(-14deg)' : 'translateY(-120%)'; el.style.opacity = 0; }
+  if (el) { el.style.transform = kind === 'save' || kind === 'more' ? 'translateX(130%) rotate(14deg)' : kind === 'read' ? 'translateY(-120%)' : 'translateX(-130%) rotate(-14deg)'; el.style.opacity = 0; }
   cur = null; persist();
   setTimeout(render, 230);
 }
@@ -359,7 +411,7 @@ function act(kind) {
 function drag(el) {
   let x0, y0, dx = 0, dy = 0, on = false;
   const st = el.querySelectorAll('.stamp');
-  el.onpointerdown = e => { on = true; x0 = e.clientX; y0 = e.clientY; el.classList.add('drag'); el.setPointerCapture(e.pointerId); };
+  el.onpointerdown = e => { if (e.target.closest('button,a')) return; on = true; x0 = e.clientX; y0 = e.clientY; el.classList.add('drag'); el.setPointerCapture(e.pointerId); };
   el.onpointermove = e => {
     if (!on) return; dx = e.clientX - x0; dy = e.clientY - y0;
     el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 18}deg)`;
@@ -368,7 +420,7 @@ function drag(el) {
   el.onpointerup = el.onpointercancel = () => {
     if (!on) return; on = false; el.classList.remove('drag');
     if (dy < -110 && Math.abs(dx) < 110) act('read'); else if (dx > 110) act('save'); else if (dx < -110) act('pass');
-    else { el.style.transform = ''; st.forEach(s => s.style.opacity = 0); }
+    else { el.style.transform = ''; st.forEach(s => s.style.opacity = 0); if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && cur) { cur.expanded = !cur.expanded; el.classList.toggle('open', cur.expanded); } }
     dx = dy = 0;
   };
 }
@@ -383,6 +435,15 @@ function panel() {
     const near = S.saved.filter(id => DB[id] && clusterOf(DB[id].v)[0] === S.clusters.indexOf(k)).length;
     return `<div class="cl"><span>${esc(labelOf(k))}</span><div class="bar"><i style="width:${Math.round(100 * k.s / maxS)}%"></i></div><small>${near} saved paper${near === 1 ? '' : 's'} · strength ${k.s.toFixed(2)}</small></div>`;
   }).join('') : '<p class="sub">No clusters yet. Save a paper and the first one appears.</p>';
+  const mx = Math.max(...S.w.slice(1, 9).map(Math.abs), 0.1);
+  const srcName = { rec: 'Recommendations', refs: 'Foundational papers', cites: 'Follow-up papers', search: 'Topic searches', explore: 'Wildcards', corpus: 'Demo library' };
+  const auths = Object.entries(S.auth).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const srcs = Object.entries(S.srcStat).map(([k, [a, b]]) => [k, a / (a + b), a + b - 2]).filter(x => x[2] >= 2).sort((a, b) => b[1] - a[1]);
+  $('learned').innerHTML = FEAT.slice(1, 9).map((n, j) => { const w = S.w[j + 1]; return `<div class="sig"><span>${esc(n)}</span><div class="bar"><i class="${w < 0 ? 'neg' : ''}" style="width:${Math.round(100 * Math.abs(w) / mx)}%"></i></div><b>${w <= -0.05 ? '−' : ''}${Math.abs(w).toFixed(1)}</b></div>`; }).join('')
+    + (auths.length ? `<h4>Authors you engage with</h4>${auths.map(([a]) => `<span class="pill">${esc(a)}</span>`).join('')}` : '')
+    + (srcs.length ? `<h4>Suggestions you save most</h4>${srcs.slice(0, 3).map(([k, r]) => `<span class="pill">${esc(srcName[k] || k)} · ${Math.round(r * 100)}%</span>`).join('')}` : '')
+    + (S.mute.length ? `<h4>Hidden topics</h4>${S.mute.map((t, i) => `<span class="pill">${esc(t)}<button data-unmute="${i}">Show again</button></span>`).join('')}` : '');
+  $('learned').querySelectorAll('[data-unmute]').forEach(b => b.onclick = () => { S.mute.splice(+b.dataset.unmute, 1); persist(); cur = null; render(); });
   const ids = [...S.read, ...S.saved.filter(id => !S.read.includes(id))].filter(id => DB[id]);
   $('lib').innerHTML = ids.length ? ids.map(id => {
     const p = DB[id];
