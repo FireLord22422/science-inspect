@@ -20,6 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--save);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -80,7 +81,8 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 .tap{font-size:12px;color:var(--mute)}
 .conn{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--mute)}
 </style>
-<main>
+<nav class="tabs" aria-label="App sections"><a href="#feed">Feed</a><a href="#search">Search</a><a href="#map">Connections</a></nav>
+<main id="vFeed">
 <section aria-label="Paper feed">
   <div class="deck" id="deck"></div>
   <div class="acts">
@@ -108,6 +110,39 @@ aside .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
 .reset{margin-top:16px;border:1px solid var(--line);background:none;border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;color:var(--mute)}
 .blk{margin-bottom:24px}
 .credit{font-size:12px;color:var(--mute);margin-top:18px}
+nav.tabs{max-width:1240px;margin:8px auto 0;padding:0 max(4vw,16px);display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs a{flex:none;padding:10px 14px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.view{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 48px}
+.sbar{display:flex;gap:8px;flex-wrap:wrap}.sbar input{flex:1 1 280px;font:inherit;font-size:17px;min-height:50px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.sbar button,.opts select,.opts button{min-height:44px;border-radius:99px;padding:0 18px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.sbar .pri{background:var(--save);border-color:var(--save);color:#fff;min-height:50px}
+.opts{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;font-size:14px;color:var(--mute)}
+.opts select{font-size:14px;padding:0 12px;color:var(--ink)}.opts label{display:flex;gap:6px;align-items:center}
+.res{list-style:none;margin:10px 0 0;padding:0}
+.res li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.res .t{font:600 18px/1.25 Spectral,Georgia,serif}.res .tl{font-size:14px;margin:4px 0 0;max-width:80ch}
+.res .acts3{display:flex;gap:6px;align-items:start;flex-wrap:wrap}.res .acts3 button{min-height:36px;border-radius:99px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
+.res .acts3 button.on{background:var(--save);border-color:var(--save);color:#fff}
+@media(max-width:600px){.res li{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:4px;background:var(--soft);color:var(--mute)}
+.badge.fit{color:var(--save);background:color-mix(in srgb,var(--save) 12%,transparent)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:14px}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:520px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+@media(max-width:600px){.fig{height:400px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .lg{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mute);background:var(--card);padding:4px 8px;border-radius:8px}
+.nd{cursor:pointer}.nd:focus{outline:none}.nd:focus-visible circle{stroke:var(--save);stroke-width:3}
+.side h3{margin:0 0 6px;font:700 17px Archivo;font-stretch:112%}
+.seg{display:flex;gap:4px;margin:8px 0}.seg button{flex:1;min-height:38px;border:1px solid var(--line);background:var(--card);border-radius:99px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sel{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.sel .t{font:600 17px/1.25 Spectral,serif}
+.mini2{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}.mini2 li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mini2 button.lk{border:0;background:none;padding:0;text-align:left;color:var(--ink);font:600 15px/1.25 Spectral,serif;cursor:pointer}
+.mini2 button.lk:hover{text-decoration:underline}
+.bridges li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .sig{display:grid;grid-template-columns:minmax(0,1fr) 110px 34px;gap:4px 10px;align-items:center;font-size:14px;padding:5px 0}
 .sig .bar i.neg{background:var(--read)}.sig b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:13px;color:var(--mute)}
 .lrn h4{margin:14px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
@@ -123,6 +158,26 @@ aside .sub{margin:0 0 14px;color:var(--mute);font-size:14px}
   <p class="credit" id="credit"></p>
 </aside>
 </main>
+
+<section class="view" id="vSearch" hidden aria-label="Search papers">
+  <form class="sbar" id="sf" role="search"><input id="q" type="search" placeholder="Search papers, e.g. OPA1 isoforms in retinal ganglion cells" aria-label="Search papers" maxlength="200"><button class="pri" type="submit">Search</button></form>
+  <div class="opts">
+    <label>Sort <select id="sSort"><option value="best">Best match for you</option><option value="rel">Relevance</option><option value="new">Newest</option><option value="cites">Most cited</option></select></label>
+    <label>Since <select id="sYear"><option value="0">Any year</option><option>2025</option><option>2022</option><option>2018</option><option>2010</option></select></label>
+    <label><input type="checkbox" id="sFree"> Free to read only</label>
+    <button id="sToFeed" hidden>Swipe these results</button>
+  </div>
+  <p class="sub" id="sMsg" style="color:var(--mute);margin:6px 0 0">"Best match for you" works like PubMed's Best Match: it takes the search engine's top results and re-ranks them with your feed's model, plus how new and how cited each paper is.</p>
+  <ul class="res" id="sRes"></ul>
+</section>
+
+<section class="view" id="vMap" hidden aria-label="Connections between papers and topics">
+  <div class="seg" style="max-width:420px"><button id="mPapers" aria-pressed="true">Paper connections</button><button id="mTopics" aria-pressed="false">Topic map</button></div>
+  <div class="mapgrid">
+    <div><div class="fig" id="fig"><svg id="msvg" role="img" aria-label="Network of connected papers"></svg><div class="lg" id="mLegend"></div></div><p class="sub" id="mNote" style="color:var(--mute);font-size:13px;margin:8px 0 0"></p></div>
+    <div class="side" id="mSide"></div>
+  </div>
+</section>
 
 <script>
 {
@@ -291,7 +346,7 @@ function cardHTML(c) {
   ${p.tldr ? `<p class="tldr"><small>TLDR</small>${esc(p.tldr)}</p>` : ''}
   <div class="meta">${esc(p.authors)}${p.nauth > 2 ? ` · ${p.nauth} authors` : ''}<br>${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>
   ${!p.tldr && tags.length ? `<div class="row">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
-  <div class="more">${(p.tags || []).length ? `<div class="row" style="margin-bottom:8px">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<a href="${live() ? 'https://www.semanticscholar.org/paper/' + encodeURIComponent(p.id) : 'https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(p.id) + '/'}" target="_blank" rel="noopener">Open paper page</a>${p.pdf && /^https?:\/\//.test(p.pdf) ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div>
+  <div class="more">${(p.tags || []).length ? `<div class="row" style="margin-bottom:8px">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:14px">Map connections</button> · <a href="${live() ? 'https://www.semanticscholar.org/paper/' + encodeURIComponent(p.id) : 'https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(p.id) + '/'}" target="_blank" rel="noopener">Open paper page</a>${p.pdf && /^https?:\/\//.test(p.pdf) ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div>
   <div class="why">${c.why}<div class="mini"><button data-act="more">Show more like this</button><button data-act="notint">Not interested in ${esc(short(p.topic, 28))}</button><span class="tap">Tap the card for details</span></div></div>`;
 }
 
@@ -313,6 +368,7 @@ function render() {
   deck.innerHTML = `<div class="card under"></div><div class="card${cur.expanded ? ' open' : ''}" id="top">${cardHTML(cur)}</div>`;
   drag($('top'));
   $('top').querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
+  $('top').querySelectorAll('[data-mapit]').forEach(b => b.onclick = () => openMap(b.dataset.mapit));
   panel();
 }
 
@@ -388,24 +444,40 @@ function act(kind) {
   else if (opened || dwell > 8) { y = 0.4; sw = 0.7; cw = -0.05; }
   else if (dwell < 1.5) { y = 0; sw = 1.3; cw = -0.5; }
   else { y = 0; sw = 1; cw = -0.3; }
+  learn(cur, kind, y, sw, cw, dwell);
+  S.seen.push(p.id); S.recent = [p.id, ...S.recent].slice(0, 3);
+  if (kind === 'pass' || kind === 'notint') S.passed.unshift(p.id);
+  else if (kind !== 'more') { S.saved.unshift(p.id); if (kind === 'read') S.read.unshift(p.id); if (live()) S.keep[p.id] = { ...p, v: round(p.v) }; }
+  const el = $('top');
+  if (el) { el.style.transform = kind === 'save' || kind === 'more' ? 'translateX(130%) rotate(14deg)' : kind === 'read' ? 'translateY(-120%)' : 'translateX(-130%) rotate(-14deg)'; el.style.opacity = 0; }
+  cur = null; persist();
+  setTimeout(render, 230);
+}
+
+function learn(c, kind, y, sw, cw, dwell) {
+  const p = c.p;
   // online logistic regression: move each signal's weight toward what actually happened
-  const f = cur.x ? cur.x.f : feats(cur).f, pr = sig(dot(S.w, f)), g = 0.2 * sw * (y - pr);
+  const f = c.x ? c.x.f : feats(c).f, pr = sig(dot(S.w, f)), g = 0.2 * sw * (y - pr);
   S.w = S.w.map((w, i) => Math.max(-6, Math.min(6, w + g * f[i])));
   S.w[9] = Math.min(0, S.w[9]);
   // authors, kinds of suggestion, and a short-term "lately" profile
   authorsOf(p).forEach(a => { S.auth[a] = (S.auth[a] || 0) + (y >= 0.9 ? 1 : kind === 'notint' ? -0.5 : (kind === 'pass' && dwell < 1.5) ? -0.3 : 0); });
   const top = Object.entries(S.auth).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 200); S.auth = Object.fromEntries(top.filter(([, v]) => v));
-  const ss = S.srcStat[cur.src] || [1, 1]; S.srcStat[cur.src] = [ss[0] + y, ss[1] + 1 - y];
+  const ss = S.srcStat[c.src] || [1, 1]; S.srcStat[c.src] = [ss[0] + y, ss[1] + 1 - y];
   if (y >= 0.9) S.short = S.short ? round(norm(S.short.map((x, i) => 0.65 * x + 0.35 * p.v[i]))) : round(p.v);
   if (kind === 'notint' && p.topic && !S.mute.includes(p.topic)) S.mute.push(p.topic);
-  S.seen.push(p.id); S.recent = [p.id, ...S.recent].slice(0, 3);
-  if (kind === 'pass' || kind === 'notint') S.passed.unshift(p.id);
-  else if (kind !== 'more') { S.saved.unshift(p.id); if (kind === 'read') S.read.unshift(p.id); if (live()) S.keep[p.id] = { ...p, v: round(p.v) }; }
   update(p, cw);
-  const el = $('top');
-  if (el) { el.style.transform = kind === 'save' || kind === 'more' ? 'translateX(130%) rotate(14deg)' : kind === 'read' ? 'translateY(-120%)' : 'translateX(-130%) rotate(-14deg)'; el.style.opacity = 0; }
-  cur = null; persist();
-  setTimeout(render, 230);
+}
+
+// save a paper found through search or the map: it joins your library and teaches the feed
+function saveExternal(p, src) {
+  if (S.saved.includes(p.id)) return;
+  hist.push(JSON.stringify(S));
+  const c = { p, src };
+  learn(c, 'save', 1, 1, 1, 5);
+  S.saved.unshift(p.id); if (!S.seen.includes(p.id)) S.seen.push(p.id);
+  if (live()) S.keep[p.id] = { ...p, v: round(p.v) };
+  persist(); panel();
 }
 
 function drag(el) {
@@ -452,9 +524,190 @@ function panel() {
     if (p.pmc) extra.push(`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(p.pmc)}/" target="_blank" rel="noopener">free full text</a>`);
     if (p.pdf && /^https?:\/\//.test(p.pdf)) extra.push(`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">free PDF</a>`);
     if (live() && p.pmid) extra.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid)}/" target="_blank" rel="noopener">PubMed</a>`);
-    return `<li>${S.read.includes(id) ? '<span class="r">READ NOW</span>' : ''}<a class="t" href="${main}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="meta">${esc(p.journal || '')} · ${esc(p.year || '')}${extra.length ? ' · ' + extra.join(' · ') : ''}</span></li>`;
+    return `<li>${S.read.includes(id) ? '<span class="r">READ NOW</span>' : ''}<a class="t" href="${main}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="meta">${esc(p.journal || '')} · ${esc(p.year || '')}${extra.length ? ' · ' + extra.join(' · ') : ''} · <button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:13px">map</button></span></li>`;
   }).join('') : '<li class="meta">Nothing saved yet.</li>';
+  $('lib').querySelectorAll('[data-mapit]').forEach(b => b.onclick = () => openMap(b.dataset.mapit));
 }
+
+// ---------------- navigation ----------------
+let view = 'feed';
+function route() {
+  const h = location.hash.slice(1);
+  view = ['search', 'map'].includes(h) ? h : 'feed';
+  $('vFeed').hidden = view !== 'feed'; $('vSearch').hidden = view !== 'search'; $('vMap').hidden = view !== 'map';
+  document.querySelectorAll('nav.tabs a').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (view === 'map') drawMap();
+  if (view === 'feed') render();
+}
+addEventListener('hashchange', route);
+
+// ---------------- search ----------------
+let results = [], lastQ = '';
+const tok = s => String(s || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+function localSearch(q) {
+  // demo library: weighted term matching, like PubMed's classic relevance sort (title hits count most)
+  const qt = [...new Set(tok(q))].filter(t => t.length > 1);
+  const df = {}; P.forEach(p => new Set(tok(p.title + ' ' + (p.tags || []).join(' ') + ' ' + p.topic)).forEach(t => df[t] = (df[t] || 0) + 1));
+  return P.map(p => {
+    const ti = tok(p.title), ot = tok((p.tags || []).join(' ') + ' ' + p.topic);
+    let sc = 0; qt.forEach(t => { const idf = Math.log(1 + P.length / (1 + (df[t] || 0))); if (ti.includes(t)) sc += 3 * idf; if (ot.includes(t)) sc += 1.5 * idf; });
+    return { p, sc };
+  }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).filter((x, i, arr) => x.sc >= 0.45 * arr[0].sc).slice(0, 40).map(x => x.p);
+}
+async function doSearch(q) {
+  lastQ = q; $('sMsg').textContent = 'Searching…'; $('sRes').innerHTML = '';
+  try {
+    let list;
+    if (live()) { const r = await api(`/search?q=${encodeURIComponent(q)}&limit=40`); list = (r.papers || []).map(p => { if (!DB[p.id]) DB[p.id] = Object.assign({ topic: q, tags: p.fields || [] }, p, { v: round(norm(p.v)) }); return DB[p.id]; }); }
+    else list = localSearch(q);
+    results = list.map((p, i) => ({ p, rel: 1 - i / Math.max(1, list.length) }));
+    showResults();
+  } catch (e) { $('sMsg').textContent = "Couldn't search right now: " + e.message; }
+}
+function showResults() {
+  const sort = $('sSort').value, since = +$('sYear').value, free = $('sFree').checked;
+  let rows = results.filter(r => (!since || (r.p.year || 0) >= since) && (!free || r.p.pmc || r.p.pdf)).map(r => {
+    const x = feats({ p: r.p, src: 'search' }), rec = Math.min(1, Math.max(0, ((r.p.year || 2010) - 2010) / 16)), ci = Math.min(1, Math.log10(1 + (r.p.cites || 0)) / 4);
+    // two-stage ranking: the search engine's order, re-ranked by your model, recency and citations
+    return { ...r, x, best: 0.45 * r.rel + 0.35 * x.score + 0.1 * rec + 0.1 * ci };
+  });
+  const key = { best: r => -r.best, rel: r => -r.rel, new: r => -(r.p.year || 0), cites: r => -(r.p.cites || 0) }[sort];
+  rows.sort((a, b) => key(a) - key(b));
+  $('sMsg').textContent = results.length ? `${rows.length} result${rows.length === 1 ? '' : 's'} for "${lastQ}"${live() ? ' from Semantic Scholar' : ' in the demo library'}.` : `No results for "${lastQ}".`;
+  $('sToFeed').hidden = !live() || !rows.length;
+  $('sRes').innerHTML = rows.map(r => { const p = r.p, on = S.saved.includes(p.id);
+    const badges = [r.x.score > 0.6 ? '<span class="badge fit">Fits your interests</span>' : '', (p.cites || 0) > 200 ? '<span class="badge">Highly cited</span>' : '', (p.year || 0) >= 2025 ? '<span class="badge">New</span>' : '', p.pmc || p.pdf ? '<span class="badge">Free to read</span>' : ''].join('');
+    return `<li><div><div class="t">${esc(p.title)}</div><div class="meta">${esc(p.authors)} · ${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl">${esc(p.tldr)}</p>` : ''}<div style="margin-top:6px">${badges}</div></div>
+    <div class="acts3"><button data-save="${esc(p.id)}" class="${on ? 'on' : ''}">${on ? 'Saved' : 'Save'}</button><button data-mapit="${esc(p.id)}">Map connections</button></div></li>`; }).join('');
+}
+$('sf').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (q.length < 2) { $('sMsg').textContent = 'Type at least two characters.'; return; } doSearch(q); };
+['sSort', 'sYear', 'sFree'].forEach(id => $(id).onchange = () => results.length && showResults());
+$('sToFeed').onclick = () => { results.forEach(r => { if (!S.seen.includes(r.p.id) && !pool.some(x => x.id === r.p.id)) pool.push({ id: r.p.id, src: 'search' }); }); cur = null; location.hash = 'feed'; };
+$('sRes').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.save) { saveExternal(DB[b.dataset.save], 'search'); showResults(); }
+  if (b.dataset.mapit) openMap(b.dataset.mapit);
+};
+
+// ---------------- connections map (Connected Papers style) ----------------
+let mapMode = 'papers', mapSeed = null, mapData = null, mapSel = null, mapList = 'prior';
+function openMap(id) { mapSeed = id; mapData = null; mapSel = id; mapMode = 'papers'; if (location.hash !== '#map') location.hash = 'map'; else drawMap(); }
+
+async function buildPaperGraph(id) {
+  const seed = DB[id]; let rel = {};
+  if (live()) {
+    const [a, b] = await Promise.allSettled([api(`/refs?id=${encodeURIComponent(id)}&limit=40`), api(`/cites?id=${encodeURIComponent(id)}&limit=40`)]);
+    const add = (r, kind) => r.status === 'fulfilled' && (r.value.papers || []).forEach(p => { if (!DB[p.id]) DB[p.id] = Object.assign({ topic: (p.fields && p.fields[0]) || seed.topic, tags: p.fields || [] }, p, { v: round(norm(p.v)) }); if (p.id !== id) rel[p.id] = rel[p.id] || kind; });
+    add(a, 'prior'); add(b, 'derivative');
+    if (a.status === 'rejected' && b.status === 'rejected') throw new Error(a.reason.message);
+  }
+  // add the most similar papers already known to the app (embeddings trained on citations stand in for co-citation)
+  Object.values(DB).filter(p => p.id !== id && p.v && p.v.length === seed.v.length && !rel[p.id]).map(p => [p, dot(p.v, seed.v)]).sort((x, y) => y[1] - x[1]).slice(0, live() ? 10 : 30).forEach(([p]) => rel[p.id] = 'similar');
+  let nodes = Object.keys(rel).map(k => ({ p: DB[k], rel: rel[k], sim: dot(DB[k].v, seed.v) })).sort((a, b) => b.sim - a.sim).slice(0, 30);
+  nodes.unshift({ p: seed, rel: 'seed', sim: 1 });
+  const edges = [];
+  nodes.forEach((n, i) => { if (!i) return;
+    const near = nodes.map((m, j) => [j, j === i ? -9 : dot(n.p.v, m.p.v)]).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    near.forEach(([j, w]) => { if (!edges.some(e => (e.a === i && e.b === j) || (e.a === j && e.b === i))) edges.push({ a: i, b: j, w }); });
+    if (n.rel !== 'similar' && !edges.some(e => (e.a === 0 && e.b === i))) edges.push({ a: 0, b: i, w: n.sim, cite: true });
+  });
+  return { nodes, edges };
+}
+
+function buildTopicGraph() {
+  const groups = {};
+  const pool2 = live() ? Object.values(DB).filter(p => p.v && p.v.length > 100) : P;
+  pool2.forEach(p => { if (!p.topic || S.mute.includes(p.topic)) return; (groups[p.topic] = groups[p.topic] || []).push(p); });
+  const mine = new Set(S.clusters.map(k => labelOf(k)));
+  let nodes = Object.entries(groups).filter(([, ps]) => ps.length >= 3).map(([t, ps]) => ({ t, ps, c: mean(ps.map(p => p.v)), mine: mine.has(t) }));
+  nodes = nodes.sort((a, b) => (b.mine - a.mine) || (b.ps.length - a.ps.length)).slice(0, 18);
+  const edges = [];
+  nodes.forEach((n, i) => nodes.map((m, j) => [j, j === i ? -9 : dot(n.c, m.c)]).sort((a, b) => b[1] - a[1]).slice(0, 2).forEach(([j, w]) => { if (!edges.some(e => (e.a === j && e.b === i) || (e.a === i && e.b === j))) edges.push({ a: i, b: j, w }); }));
+  return { nodes, edges };
+}
+
+function layout(nodes, edges, W, H, pin) {
+  const n = nodes.length; let seedR = 12345;
+  const rnd = () => (seedR = (seedR * 16807) % 2147483647) / 2147483647;
+  const pos = nodes.map((_, i) => i === pin ? { x: W / 2, y: H / 2 } : { x: W / 2 + (rnd() - .5) * W * .6, y: H / 2 + (rnd() - .5) * H * .6 });
+  const k = Math.sqrt((W * H) / Math.max(n, 1)) * 0.75;
+  for (let it = 0; it < 320; it++) {
+    const t = 1 - it / 320, d = pos.map(() => ({ x: 0, y: 0 }));
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { let dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y, dd = Math.hypot(dx, dy) || 0.01, f = k * k / dd; d[i].x += dx / dd * f; d[i].y += dy / dd * f; d[j].x -= dx / dd * f; d[j].y -= dy / dd * f; }
+    edges.forEach(e => { const A = pos[e.a], B = pos[e.b]; let dx = A.x - B.x, dy = A.y - B.y, dd = Math.hypot(dx, dy) || 0.01, f = dd * dd / k * (0.4 + Math.max(0, e.w)); d[e.a].x -= dx / dd * f; d[e.a].y -= dy / dd * f; d[e.b].x += dx / dd * f; d[e.b].y += dy / dd * f; });
+    pos.forEach((p, i) => { if (i === pin) return; d[i].x += (W / 2 - p.x) * 0.02 * k; d[i].y += (H / 2 - p.y) * 0.02 * k; const m = Math.hypot(d[i].x, d[i].y) || 1, step = Math.min(m, 30 * t + 1); p.x = Math.min(W - 30, Math.max(30, p.x + d[i].x / m * step)); p.y = Math.min(H - 54, Math.max(30, p.y + d[i].y / m * step)); });
+  }
+  return pos;
+}
+
+const lastName = a => (String(a || '').split(/\s*(?:…|\.\.\.)\s*/)[0] || '').trim().split(/\s+/).filter(w => !/^[A-Z]\.?$/.test(w)).slice(-1)[0] || '';
+const firstSurname = a => { const s = String(a || '').split(/\s*(?:…|\.\.\.)\s*/)[0].trim().split(/\s+/); return s.length > 1 && /^[A-Z]{1,3}$/.test(s[s.length - 1]) ? s[0] : s[s.length - 1] || ''; };
+
+async function drawMap() {
+  $('mPapers').setAttribute('aria-pressed', mapMode === 'papers'); $('mTopics').setAttribute('aria-pressed', mapMode === 'topics');
+  const svg = $('msvg'), W = $('fig').clientWidth || 700, H = $('fig').clientHeight || 520;
+  if (mapMode === 'topics') return drawTopics(svg, W, H);
+  if (!mapSeed) {
+    const start = S.saved.find(id => DB[id]) || (cur && cur.p.id);
+    if (!start) { svg.innerHTML = ''; $('mLegend').textContent = ''; $('mNote').textContent = ''; $('mSide').innerHTML = '<div class="sel"><b>Pick a starting paper.</b><p class="sub" style="color:var(--mute)">Save a paper in the feed, or use "Map connections" on a search result, and its neighbourhood of related work appears here.</p></div>'; return; }
+    mapSeed = start; mapSel = start;
+  }
+  if (!mapData || mapData.seed !== mapSeed) {
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" font-size="14">Finding connected papers…</text>`;
+    try { mapData = { seed: mapSeed, ...(await buildPaperGraph(mapSeed)) }; } catch (e) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" font-size="14">Couldn't load connections: ${esc(e.message)}</text>`; return; }
+    mapData.pos = layout(mapData.nodes, mapData.edges, W, H, 0);
+  }
+  const { nodes, edges, pos } = mapData;
+  const yrs = nodes.map(n => n.p.year || 2015), y0 = Math.min(...yrs), y1 = Math.max(...yrs);
+  const col = y => { const t = y1 > y0 ? ((y || y0) - y0) / (y1 - y0) : 1; return `color-mix(in srgb, var(--save) ${Math.round(25 + 75 * t)}%, var(--card))`; };
+  const rad = p => Math.max(6, Math.min(20, 5 + Math.sqrt(p.cites || 0) / 2.2));
+  svg.innerHTML = edges.map(e => `<line x1="${pos[e.a].x}" y1="${pos[e.a].y}" x2="${pos[e.b].x}" y2="${pos[e.b].y}" stroke="${e.cite ? 'var(--read)' : 'var(--line)'}" stroke-width="${e.cite ? 1.2 : 1.5}" ${e.cite ? 'stroke-dasharray="3 4" opacity=".55"' : ''}/>`).join('')
+    + nodes.map((n, i) => { const sel = n.p.id === mapSel, r = rad(n.p) + (i === 0 ? 4 : 0);
+      return `<g class="nd" tabindex="0" role="button" aria-label="${esc(n.p.title)}" data-i="${i}"><title>${esc(n.p.title)} (${esc(n.p.year || '')})</title><circle cx="${pos[i].x}" cy="${pos[i].y}" r="${r}" fill="${col(n.p.year)}" stroke="${i === 0 ? 'var(--read)' : sel ? 'var(--ink)' : 'var(--card)'}" stroke-width="${i === 0 || sel ? 3 : 1.5}"/>${i === 0 || sel || r > 13 ? `<text x="${pos[i].x}" y="${pos[i].y + r + 13}" text-anchor="middle" font-size="11" fill="currentColor" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">${esc(firstSurname(n.p.authors))} ${esc(n.p.year || '')}</text>` : ''}</g>`; }).join('');
+  svg.style.color = 'var(--ink)';
+  $('mLegend').innerHTML = `Size = citations · darker = newer (${y0}–${y1}) · <span style="color:var(--read)">red ring</span> = starting paper · dashed red = direct citation`;
+  $('mNote').textContent = live() ? 'Built from the starting paper\'s references (prior works) and the papers citing it (derivative works), arranged by SPECTER2 similarity, which is trained on citation links. Connected Papers uses co-citation and shared references; this is a close, lighter-weight stand-in.' : 'Demo library: papers arranged by text similarity. With live data the map also follows real references and citations.';
+  svg.querySelectorAll('.nd').forEach(g => { const go = () => { mapSel = nodes[+g.dataset.i].p.id; drawMap(); }; g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  mapSide(nodes);
+}
+
+function mapSide(nodes) {
+  const p = DB[mapSel] || DB[mapSeed], on = S.saved.includes(p.id);
+  const lists = { prior: nodes.filter(n => n.rel === 'prior').sort((a, b) => (b.p.cites || 0) - (a.p.cites || 0)), derivative: nodes.filter(n => n.rel === 'derivative').sort((a, b) => (b.p.year || 0) - (a.p.year || 0)), similar: nodes.slice(1).sort((a, b) => b.sim - a.sim) };
+  if (!lists[mapList].length) mapList = lists.prior.length ? 'prior' : lists.derivative.length ? 'derivative' : 'similar';
+  $('mSide').innerHTML = `<div class="sel"><div class="t">${esc(p.title)}</div><div class="meta">${esc(p.authors)} · ${esc(p.journal || '')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl" style="font-size:14px;margin:6px 0 0">${esc(p.tldr)}</p>` : ''}
+    <div class="acts3" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn-s" data-save="${esc(p.id)}" style="min-height:36px;border-radius:99px;padding:0 12px;border:1px solid ${on ? 'var(--save)' : 'var(--line)'};background:${on ? 'var(--save)' : 'var(--card)'};color:${on ? '#fff' : 'var(--ink)'};font-weight:600;font-size:13px">${on ? 'Saved' : 'Save'}</button>${p.id !== mapSeed ? `<button data-recenter="${esc(p.id)}" style="min-height:36px;border-radius:99px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px">Map from this paper</button>` : ''}</div></div>
+    <div class="seg"><button data-list="prior" aria-pressed="${mapList === 'prior'}">Prior works ${lists.prior.length}</button><button data-list="derivative" aria-pressed="${mapList === 'derivative'}">Derivative ${lists.derivative.length}</button><button data-list="similar" aria-pressed="${mapList === 'similar'}">Similar</button></div>
+    <ul class="mini2">${lists[mapList].map(n => `<li><button class="lk" data-pick="${esc(n.p.id)}">${esc(n.p.title)}</button><div class="meta">${esc(firstSurname(n.p.authors))} · ${esc(n.p.year || '')}${n.p.cites ? ` · ${n.p.cites.toLocaleString()} cites` : ''}</div></li>`).join('') || '<li class="meta">None found.</li>'}</ul>`;
+  $('mSide').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.save) { saveExternal(DB[b.dataset.save], 'map'); mapSide(nodes); }
+    else if (b.dataset.recenter) openMap(b.dataset.recenter);
+    else if (b.dataset.list) { mapList = b.dataset.list; mapSide(nodes); }
+    else if (b.dataset.pick) { mapSel = b.dataset.pick; drawMap(); } };
+}
+
+function drawTopics(svg, W, H) {
+  const g = buildTopicGraph();
+  if (g.nodes.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" font-size="14">Swipe or search a little more: the topic map needs papers from at least two topics.</text>`; $('mSide').innerHTML = ''; $('mLegend').textContent = ''; return; }
+  const pos = layout(g.nodes, g.edges, W, H, -1), mx = Math.max(...g.nodes.map(n => n.ps.length));
+  svg.innerHTML = g.edges.map(e => `<line x1="${pos[e.a].x}" y1="${pos[e.a].y}" x2="${pos[e.b].x}" y2="${pos[e.b].y}" stroke="var(--line)" stroke-width="${1 + 5 * Math.max(0, e.w - (live() ? 0.6 : 0.2))}"/>`).join('')
+    + g.nodes.map((n, i) => { const r = 10 + 18 * Math.sqrt(n.ps.length / mx); return `<g class="nd" tabindex="0" role="button" data-i="${i}" aria-label="${esc(n.t)}"><circle cx="${pos[i].x}" cy="${pos[i].y}" r="${r}" fill="${n.mine ? 'var(--save)' : 'var(--soft)'}" stroke="${n.mine ? 'var(--save)' : 'var(--line)'}" stroke-width="2"/><text x="${pos[i].x}" y="${pos[i].y + r + 14}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">${esc(short(n.t, 26))}</text></g>`; }).join('');
+  svg.style.color = 'var(--ink)';
+  $('mLegend').innerHTML = '<span style="color:var(--save)">Filled</span> = your interests · size = papers seen · thicker line = closer topics';
+  $('mNote').textContent = 'Each topic is placed by the average embedding of its papers; lines join each topic to its two closest neighbours. Click a topic to see the papers that bridge it to its neighbours.';
+  const showBridges = i => {
+    const n = g.nodes[i], nbrs = g.edges.filter(e => e.a === i || e.b === i).map(e => g.nodes[e.a === i ? e.b : e.a]);
+    $('mSide').innerHTML = `<div class="sel"><div class="t">${esc(n.t)}</div><div class="meta">${n.ps.length} papers${n.mine ? ' · one of your interests' : ''}</div></div>` + nbrs.map(m => {
+      const br = [...n.ps, ...m.ps].map(p => [p, Math.min(dot(p.v, n.c), dot(p.v, m.c))]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      return `<h4 style="margin:12px 0 4px;font-size:13px;color:var(--mute)">Bridging to ${esc(m.t)}</h4><ul class="mini2 bridges">${br.map(([p]) => `<li><button class="lk" data-mapit="${esc(p.id)}">${esc(p.title)}</button><div class="meta">${esc(p.year || '')} · map its connections</div></li>`).join('')}</ul>`; }).join('');
+    $('mSide').onclick = e => { const b = e.target.closest('[data-mapit]'); if (b) openMap(b.dataset.mapit); };
+  };
+  svg.querySelectorAll('.nd').forEach(el => { el.onclick = () => showBridges(+el.dataset.i); el.onkeydown = e => { if (e.key === 'Enter') showBridges(+el.dataset.i); }; });
+  showBridges(Math.max(0, g.nodes.findIndex(n => n.mine)));
+}
+$('mPapers').onclick = () => { mapMode = 'papers'; drawMap(); };
+$('mTopics').onclick = () => { mapMode = 'topics'; drawMap(); };
+new ResizeObserver(() => { if (view === 'map' && mapData) { mapData.pos = null; mapData = null; drawMap(); } }).observe($('fig'));
 
 $('bSave').onclick = () => act('save');
 $('bPass').onclick = () => act('pass');
@@ -462,10 +715,10 @@ $('bRead').onclick = () => act('read');
 $('bUndo').onclick = () => { if (!hist.length) return; S = JSON.parse(hist.pop()); cur = null; persist(); render(); };
 $('bReset').onclick = () => { S = fresh(API ? 'live' : 'demo'); hist = []; cur = null; pool = []; persist(); render(); };
 document.addEventListener('keydown', e => {
-  if (!S.started || e.target.closest('input,textarea')) return;
+  if (!S.started || view !== 'feed' || e.target.closest('input,textarea,select')) return;
   if (e.key === 'ArrowRight') act('save'); else if (e.key === 'ArrowLeft') act('pass'); else if (e.key === 'ArrowUp') { e.preventDefault(); act('read'); }
 });
-render();
+route();
 }
 </script>
 </body></html>
