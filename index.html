@@ -20,7 +20,7 @@ a{color:inherit}
 h2{font:800 clamp(30px,4vw,44px)/1.05 Archivo;font-stretch:115%;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
 .lede{color:var(--mute);max-width:60ch;margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);font-size:16px}
-.btn.pri{background:var(--save);border-color:var(--save);color:#fff}
+.btn.pri{background:var(--save);border-color:var(--save);color:var(--on-save)}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--save);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -69,7 +69,7 @@ nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:var
 @keyframes fade{0%,48%{opacity:0}60%{opacity:1}75%,100%{opacity:0}}
 .pbtns{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:12px}
 .pbtns span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:18px}
-.pbtns .s{background:var(--save);border-color:var(--save);color:#fff}.pbtns .r{color:var(--read)}
+.pbtns .s{background:var(--save);border-color:var(--save);color:var(--on-save)}.pbtns .r{color:var(--read)}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,80vw)}}
 </style>
 <section class="wrap hero" id="top">

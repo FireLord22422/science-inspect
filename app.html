@@ -59,9 +59,18 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 .stamp.s{right:22px;color:var(--save)}.stamp.p{left:22px;color:var(--mute);transform:rotate(8deg)}.stamp.r{left:50%;translate:-50% 0;color:var(--read);transform:none}
 .acts{display:flex;justify-content:center;gap:14px;margin-top:16px}
 .acts button{min-width:44px;height:52px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.acts .sv{background:var(--save);border-color:var(--save);color:#fff}
+.acts .sv{background:var(--save);border-color:var(--save);color:var(--on-save)}
 .acts .rd{color:var(--read);border-color:color-mix(in srgb,var(--read) 45%,var(--line))}
 .hint{text-align:center;color:var(--mute);font-size:13px;margin:10px 0 0}
+@media(max-width:640px){.acts{gap:18px}.acts button{width:60px;height:60px;min-width:60px;padding:0;border-radius:50%;justify-content:center;font-size:0}.acts button::before{font-size:22px;line-height:1}
+#bPass::before{content:"✕";color:var(--mute)}#bRead::before{content:"↑";color:var(--read)}#bSave::before{content:"♥";color:var(--on-save)}.deck{height:440px}main{padding-bottom:24px}}
+:root[data-palette=sunrise] .card#top{border-radius:24px;background:light-dark(#3b2fc9,#221e4a);border-color:light-dark(#3b2fc9,#3a3572);color:#fff;box-shadow:0 18px 34px -18px light-dark(rgba(59,47,201,.6),rgba(0,0,0,.8))}
+:root[data-palette=sunrise] #top .chip{background:rgba(255,255,255,.16);color:#fff}:root[data-palette=sunrise] #top .chip.oa{background:#ffd5bd;color:#7a2d05}
+:root[data-palette=sunrise] #top .meta,:root[data-palette=sunrise] #top .tldr small,:root[data-palette=sunrise] #top .tap,:root[data-palette=sunrise] #top .mini button{color:#e6e3ff}
+:root[data-palette=sunrise] #top .why{border-color:rgba(255,255,255,.24)}:root[data-palette=sunrise] #top a,:root[data-palette=sunrise] #top .linkbtn{color:#fff}
+:root[data-palette=sunrise] .card.under{background:light-dark(#ffe3d1,#2b1a12);border-color:transparent}
+@media(max-width:640px){header{padding-top:14px}header h1{font-size:26px}.hright{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.hright .src{display:none}.theme label{font-size:0}.theme label select{font-size:13px}
+.deck{height:min(420px,calc(100svh - 392px));min-height:320px}.acts{margin-top:12px}.card{padding:18px}.card h2{font-size:21px;-webkit-line-clamp:4}.tap{display:none}.stories{margin-bottom:0}}
 .linkbtn{border:0;background:none;color:var(--save);padding:4px;text-decoration:underline;font-size:13px}
 .empty{display:grid;place-items:center;text-align:center;height:100%;border:1px dashed var(--line);border-radius:18px;padding:24px;color:var(--mute)}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--save);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
@@ -76,7 +85,7 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 .addt{display:flex;gap:8px}.addt input{flex:1;font:inherit;font-size:16px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .addt button,.go button{min-height:44px;border-radius:99px;padding:0 18px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .go{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
-.go .pri{background:var(--save);border-color:var(--save);color:#fff}
+.go .pri{background:var(--save);border-color:var(--save);color:var(--on-save)}
 .err{color:var(--read);font-size:14px;margin:0;min-height:1.2em}
 .card.open{overflow:auto}.card.open .tldr,.card.open h2{-webkit-line-clamp:unset;display:block}
 .more{display:none;font-size:14px}.card.open .more{display:block}.more a{color:var(--save)}
@@ -85,9 +94,10 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 .tap{font-size:12px;color:var(--mute)}
 .conn{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--mute)}
 </style>
-<nav class="tabs" aria-label="App sections"><a href="#feed">Feed</a><a href="#search">Search</a><a href="#map">Connections</a><a href="#library">Library</a><a href="community.html">Community</a></nav>
+<nav class="tabs main" aria-label="App sections"><a href="#feed">Feed</a><a href="#search">Search</a><a href="#map">Connections</a><a href="#library">Library</a><a href="community.html">Community</a></nav>
 <main id="vFeed">
 <section aria-label="Paper feed">
+  <div class="stories" data-stories aria-label="Labs and updates"></div>
   <div class="deck" id="deck"></div>
   <div class="acts">
     <button id="bPass" aria-label="Pass">← Pass</button>
@@ -120,14 +130,14 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 .view{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 48px}
 .sbar{display:flex;gap:8px;flex-wrap:wrap}.sbar input{flex:1 1 280px;font:inherit;font-size:17px;min-height:50px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .sbar button,.opts select,.opts button{min-height:44px;border-radius:99px;padding:0 18px;border:1px solid var(--line);background:var(--card);font-weight:600}
-.sbar .pri{background:var(--save);border-color:var(--save);color:#fff;min-height:50px}
+.sbar .pri{background:var(--save);border-color:var(--save);color:var(--on-save);min-height:50px}
 .opts{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;font-size:14px;color:var(--mute)}
 .opts select{font-size:14px;padding:0 12px;color:var(--ink)}.opts label{display:flex;gap:6px;align-items:center}
 .res{list-style:none;margin:10px 0 0;padding:0}
 .res li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
 .res .t{font:600 18px/1.25 Spectral,Georgia,serif}.res .tl{font-size:14px;margin:4px 0 0;max-width:80ch}
 .res .acts3{display:flex;gap:6px;align-items:start;flex-wrap:wrap}.res .acts3 button{min-height:36px;border-radius:99px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
-.res .acts3 button.on{background:var(--save);border-color:var(--save);color:#fff}
+.res .acts3 button.on{background:var(--save);border-color:var(--save);color:var(--on-save)}
 @media(max-width:600px){.res li{grid-template-columns:minmax(0,1fr)}}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:4px;background:var(--soft);color:var(--mute)}
 .badge.fit{color:var(--save);background:color-mix(in srgb,var(--save) 12%,transparent)}
@@ -731,7 +741,7 @@ function mapSide(nodes) {
   const lists = { prior: nodes.filter(n => n.rel === 'prior').sort((a, b) => (b.p.cites || 0) - (a.p.cites || 0)), derivative: nodes.filter(n => n.rel === 'derivative').sort((a, b) => (b.p.year || 0) - (a.p.year || 0)), similar: nodes.slice(1).sort((a, b) => b.sim - a.sim) };
   if (!lists[mapList].length) mapList = lists.prior.length ? 'prior' : lists.derivative.length ? 'derivative' : 'similar';
   $('mSide').innerHTML = `<div class="sel"><div class="t">${esc(p.title)}</div><div class="meta">${esc(p.authors)} · ${esc(p.journal || '')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl" style="font-size:14px;margin:6px 0 0">${esc(p.tldr)}</p>` : ''}
-    <div class="acts3" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn-s" data-save="${esc(p.id)}" style="min-height:36px;border-radius:99px;padding:0 12px;border:1px solid ${on ? 'var(--save)' : 'var(--line)'};background:${on ? 'var(--save)' : 'var(--card)'};color:${on ? '#fff' : 'var(--ink)'};font-weight:600;font-size:13px">${on ? 'Saved' : 'Save'}</button>${p.id !== mapSeed ? `<button data-recenter="${esc(p.id)}" style="min-height:36px;border-radius:99px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px">Map from this paper</button>` : ''}</div></div>
+    <div class="acts3" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn-s" data-save="${esc(p.id)}" style="min-height:36px;border-radius:99px;padding:0 12px;border:1px solid ${on ? 'var(--save)' : 'var(--line)'};background:${on ? 'var(--save)' : 'var(--card)'};color:${on ? 'var(--on-save)' : 'var(--ink)'};font-weight:600;font-size:13px">${on ? 'Saved' : 'Save'}</button>${p.id !== mapSeed ? `<button data-recenter="${esc(p.id)}" style="min-height:36px;border-radius:99px;padding:0 12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px">Map from this paper</button>` : ''}</div></div>
     <div class="seg"><button data-list="prior" aria-pressed="${mapList === 'prior'}">Prior works ${lists.prior.length}</button><button data-list="derivative" aria-pressed="${mapList === 'derivative'}">Derivative ${lists.derivative.length}</button><button data-list="similar" aria-pressed="${mapList === 'similar'}">Similar</button></div>
     <ul class="mini2">${lists[mapList].map(n => `<li><button class="lk" data-pick="${esc(n.p.id)}">${esc(n.p.title)}</button><div class="meta">${esc(firstSurname(n.p.authors))} · ${esc(n.p.year || '')}${n.p.cites ? ` · ${n.p.cites.toLocaleString()} cites` : ''}</div></li>`).join('') || '<li class="meta">None found.</li>'}</ul>`;
   $('mSide').onclick = e => { const b = e.target.closest('button'); if (!b) return;
