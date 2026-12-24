@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Inspect account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy sign-in for scientists.
+   IDEA: a lab's front desk: sign in, then pick or set up the lab door you belong to.
+   PICTURE: one clear form at a time, with the lab step shown as two big choices.
+   COLOUR and TYPE: same system as the app: white and ink, ultramarine actions; Archivo UI, Spectral headings.
+   LAYOUT: header with search and account, then a single centred column. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e14);--card:light-dark(#fff,#161823);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5b66,#a3a1b0);--line:light-dark(#e3e1ea,#2a2c3a);--soft:light-dark(#f4f3f8,#1c1e2b);--save:light-dark(#1d2bd8,#7d87ff);--read:light-dark(#d4002a,#ff5c72);--ok:light-dark(#0b7a4f,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--save)}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--save);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="common.js"></script>
+</head><body>
+<style>
+header{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 24px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand h1{margin:0;font:800 28px/1 Archivo;font-stretch:118%}.brand h1 a{color:inherit;text-decoration:none}
+main{max-width:560px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h2{font:600 30px/1.15 Spectral,Georgia,serif;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 20px}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:22px}
+.tabs a{flex:1;text-align:center;padding:9px 0;border-radius:99px;text-decoration:none;color:var(--mute);font-weight:600}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{padding:12px 14px;min-height:90px;resize:vertical}
+.pri{min-height:50px;border-radius:99px;border:0;background:var(--save);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:46px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.err{color:var(--read);font-size:14px;margin:0;min-height:1.2em}
+.note{font-size:13px;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 18px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:4px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.choice button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px;min-height:110px}
+.choice button b{display:block;font-size:17px;margin-bottom:4px}.choice button span{color:var(--mute);font-size:14px}
+.choice button[aria-pressed=true]{border-color:var(--save);box-shadow:0 0 0 1px var(--save)}
+@media(max-width:520px){.choice{grid-template-columns:1fr}}
+.labs{list-style:none;margin:0;padding:0}.labs li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.labs li b{display:block}.labs li span{color:var(--mute);font-size:14px}.labs button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;flex:none}
+.done{border:1px solid var(--line);border-radius:16px;padding:18px}
+</style>
+<header>
+  <div class="brand"><h1><a href="index.html">Science Inspect</a></h1><form class="hs" role="search"><input type="search" placeholder="Search papers" aria-label="Search papers"><button>Search</button></form></div>
+  <div id="acct" class="acct"></div>
+</header>
+
+<main>
+  <p class="note">Demo accounts: for now your account is saved only in this browser, and passwords are checked for length but never stored. Please don't reuse a real password. Real sign-in, including ORCID, comes with the app's server.</p>
+
+  <section id="vAuth">
+    <div class="tabs"><a href="#signup" id="tSignup">Sign up</a><a href="#login" id="tLogin">Log in</a></div>
+
+    <div id="signup">
+      <h2>Create your account</h2><p class="lede">Save papers across sessions, post updates, and connect with your lab.</p>
+      <form id="fSign" novalidate>
+        <label>Full name<input id="sName" autocomplete="name" maxlength="80"></label>
+        <label>Email <small>Use your institutional email if you have one</small><input id="sEmail" type="email" autocomplete="email" maxlength="120"></label>
+        <label>Password <small>At least 8 characters</small><input id="sPw" type="password" autocomplete="new-password" maxlength="128"></label>
+        <label>Role<select id="sRole"><option>Graduate student</option><option>Postdoc</option><option>Principal investigator</option><option>Research staff</option><option>Undergraduate researcher</option><option>Industry scientist</option></select></label>
+        <label>Institution<input id="sInst" autocomplete="organization" maxlength="120" placeholder="e.g. Johns Hopkins University"></label>
+        <label>ORCID iD <small>Optional, e.g. 0000-0002-1825-0097</small><input id="sOrcid" maxlength="19" inputmode="numeric"></label>
+        <p class="err" id="sErr" role="alert"></p>
+        <button class="pri" type="submit">Create account</button>
+        <div class="or">or</div>
+        <button class="ghost" type="button" disabled title="Coming with the app's server">Continue with ORCID (coming soon)</button>
+      </form>
+    </div>
+
+    <div id="login" hidden>
+      <h2>Welcome back</h2><p class="lede">Log in to pick up your feed, library and lab.</p>
+      <form id="fLog" novalidate>
+        <label>Email<input id="lEmail" type="email" autocomplete="email"></label>
+        <label>Password<input id="lPw" type="password" autocomplete="current-password"></label>
+        <p class="err" id="lErr" role="alert"></p>
+        <button class="pri" type="submit">Log in</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="vLab" hidden>
+    <h2>Your lab</h2><p class="lede">Make a page for your lab, or connect to one that's already here. You can skip this and do it later.</p>
+    <div class="choice"><button id="cMake" aria-pressed="true"><b>Make a lab page</b><span>For PIs and lab managers. You become the page's admin and approve members.</span></button><button id="cJoin" aria-pressed="false"><b>Connect to a lab</b><span>Find your lab and send a request. Its admin approves you.</span></button></div>
+
+    <form id="fLab" novalidate>
+      <label>Lab name<input id="labName" maxlength="80" placeholder="e.g. Okafor Lab"></label>
+      <label>Principal investigator<input id="labPi" maxlength="80" placeholder="e.g. Dr. Ama Okafor"></label>
+      <label>Institution<input id="labInst" maxlength="120"></label>
+      <label>Research areas <small>Separate with commas</small><input id="labAreas" maxlength="200" placeholder="Retinal degeneration, iPSC models, CRISPR"></label>
+      <label>About the lab <small>Optional</small><textarea id="labBlurb" maxlength="500"></textarea></label>
+      <p class="err" id="labErr" role="alert"></p>
+      <button class="pri" type="submit">Create lab page</button>
+    </form>
+
+    <div id="joinBox" hidden>
+      <label>Find your lab<input id="labQ" type="search" placeholder="Search by lab, PI or institution"></label>
+      <ul class="labs" id="labList"></ul>
+    </div>
+    <p style="margin-top:18px"><a href="app.html">Skip for now and go to the feed</a></p>
+  </section>
+
+  <section id="vDone" hidden><div class="done" id="doneBox"></div></section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id), esc = TSIAuth.esc;
+function show() {
+  const h = location.hash.slice(1) || 'signup', u = TSIAuth.user();
+  const want = h === 'lab' ? (u ? 'lab' : 'signup') : (u && (h === 'signup' || h === 'login') ? 'done' : h);
+  $('vAuth').hidden = !['signup', 'login'].includes(want); $('vLab').hidden = want !== 'lab'; $('vDone').hidden = want !== 'done';
+  $('signup').hidden = want !== 'signup'; $('login').hidden = want !== 'login';
+  [['tSignup', 'signup'], ['tLogin', 'login']].forEach(([id, v]) => want === v ? $(id).setAttribute('aria-current', 'page') : $(id).removeAttribute('aria-current'));
+  if (want === 'done') done();
+  if (want === 'lab') listLabs();
+}
+function done() {
+  const u = TSIAuth.user(), lab = u.lab ? TSIAuth.lab(u.lab) : null;
+  $('doneBox').innerHTML = `<h2>You're signed in, ${esc(u.name.split(' ')[0])}</h2><p class="lede">${esc(u.role)}${u.inst ? ' · ' + esc(u.inst) : ''}</p>
+    ${lab ? `<p>Lab: <a href="community.html#lab-${esc(lab.id)}">${esc(lab.name)}</a>${u.labStatus === 'pending' ? ' (waiting for the lab admin to approve you)' : u.labStatus === 'admin' ? ' (you manage this page)' : ''}</p>` : `<p><a href="#lab">Set up or connect to your lab</a></p>`}
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="pri" style="display:inline-grid;place-items:center;padding:0 22px;text-decoration:none" href="app.html">Go to your feed</a><a class="ghost" style="display:inline-grid;place-items:center;padding:0 22px;text-decoration:none;color:var(--ink)" href="community.html">Community</a></p>`;
+}
+const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+$('fSign').onsubmit = e => {
+  e.preventDefault(); const err = $('sErr');
+  const name = $('sName').value.trim(), email = $('sEmail').value.trim(), pw = $('sPw').value, orcid = $('sOrcid').value.trim();
+  if (name.length < 2) return err.textContent = 'Enter your full name.';
+  if (!emailOk(email)) return err.textContent = 'Enter a valid email address.';
+  if (pw.length < 8) return err.textContent = 'Use a password of at least 8 characters.';
+  if (orcid && !/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(orcid)) return err.textContent = 'ORCID iDs look like 0000-0002-1825-0097.';
+  try { TSIAuth.signUp({ name, email, role: $('sRole').value, inst: $('sInst').value, orcid }); $('sPw').value = ''; location.hash = 'lab'; } catch (x) { err.textContent = x.message; }
+};
+$('fLog').onsubmit = e => {
+  e.preventDefault(); const err = $('lErr');
+  if (!emailOk($('lEmail').value.trim())) return err.textContent = 'Enter the email you signed up with.';
+  if ($('lPw').value.length < 8) return err.textContent = 'Enter your password.';
+  try { TSIAuth.logIn($('lEmail').value); $('lPw').value = ''; location.href = 'app.html'; } catch (x) { err.textContent = x.message; }
+};
+['sName', 'sEmail', 'sPw', 'sOrcid'].forEach(id => $(id).oninput = () => $('sErr').textContent = '');
+['lEmail', 'lPw'].forEach(id => $(id).oninput = () => $('lErr').textContent = '');
+
+function mode(m) { $('cMake').setAttribute('aria-pressed', m === 'make'); $('cJoin').setAttribute('aria-pressed', m === 'join'); $('fLab').hidden = m !== 'make'; $('joinBox').hidden = m !== 'join'; if (m === 'join') $('labQ').focus(); }
+$('cMake').onclick = () => mode('make'); $('cJoin').onclick = () => mode('join');
+$('fLab').onsubmit = e => {
+  e.preventDefault(); const err = $('labErr');
+  if ($('labName').value.trim().length < 2) return err.textContent = 'Give your lab a name.';
+  if ($('labPi').value.trim().length < 2) return err.textContent = 'Add the principal investigator.';
+  if ($('labInst').value.trim().length < 2) return err.textContent = 'Add the institution.';
+  const lab = TSIAuth.createLab({ name: $('labName').value, pi: $('labPi').value, inst: $('labInst').value, areas: $('labAreas').value, blurb: $('labBlurb').value });
+  location.href = 'community.html#lab-' + lab.id;
+};
+['labName', 'labPi', 'labInst'].forEach(id => $(id).oninput = () => $('labErr').textContent = '');
+function listLabs() {
+  const q = ($('labQ').value || '').toLowerCase(), u = TSIAuth.user();
+  const labs = TSIAuth.labs().filter(l => !q || [l.name, l.pi, l.inst, ...(l.areas || [])].join(' ').toLowerCase().includes(q));
+  $('labList').innerHTML = labs.map(l => `<li><div><b>${esc(l.name)}</b><span>${esc(l.pi)} · ${esc(l.inst)}${l.sample ? ' · sample lab' : ''}</span></div><button data-join="${esc(l.id)}" ${u && u.lab === l.id ? 'disabled' : ''}>${u && u.lab === l.id ? (u.labStatus === 'pending' ? 'Requested' : 'Joined') : 'Request to join'}</button></li>`).join('') || '<li><span>No labs match. Make a lab page instead.</span></li>';
+}
+$('labQ').oninput = listLabs;
+$('labList').onclick = e => { const b = e.target.closest('[data-join]'); if (!b) return; TSIAuth.joinLab(b.dataset.join); location.href = 'community.html#lab-' + b.dataset.join; };
+addEventListener('hashchange', show); show();
+}
+</script>
+</body></html>

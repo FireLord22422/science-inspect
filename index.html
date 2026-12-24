@@ -23,20 +23,28 @@ h2{font:800 clamp(30px,4vw,44px)/1.05 Archivo;font-stretch:115%;letter-spacing:-
 .btn.pri{background:var(--save);border-color:var(--save);color:#fff}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--save);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script>
+  // Paste your Microsoft Form's share link here (forms.office.com or forms.cloud.microsoft).
+  // Answers then land in the form's Excel workbook. Leave empty to show the built-in mock form.
+  window.TSI_WAITLIST_FORM = "";
+</script>
+<script src="common.js"></script>
+</head><body>
 
 <style>
-nav{display:flex;align-items:center;gap:18px;padding-block:18px;flex-wrap:wrap}
+nav{display:flex;align-items:flex-start;gap:12px 18px;padding-block:18px;flex-wrap:wrap}
+nav .brand{display:flex;flex-direction:column;flex:1 1 300px}
+nav .right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 nav .logo{font:800 22px Archivo;font-stretch:120%;text-decoration:none;display:flex;align-items:center;gap:9px}
 nav .logo i{width:22px;height:28px;border-radius:5px;background:var(--save);box-shadow:5px -4px 0 -1px var(--read);display:inline-block;rotate:-8deg}
-nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
 nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:var(--ink)}
 .mock{font-size:13px;color:var(--mute);background:var(--soft);padding:4px 10px;border-radius:99px}
 </style>
 <nav class="wrap" aria-label="Main">
-  <a class="logo" href="#top"><i aria-hidden="true"></i>Science Inspect</a>
-  <span class="mock">Mock site, not launched</span>
-  <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#access">Access</a><a href="community.html">Community</a><a href="app.html">Open the app</a></div>
+  <div class="brand"><a class="logo" href="#top"><i aria-hidden="true"></i>Science Inspect</a><form class="hs" role="search"><input type="search" placeholder="Search 200M+ papers" aria-label="Search papers"><button>Search</button></form></div>
+  <div class="right"><div id="acct" class="acct"></div><div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="app.html#library">Library</a><a href="community.html">Community</a><a href="app.html">Open the app</a><span class="mock">Prototype</span></div></div>
 </nav>
 
 <style>
@@ -170,7 +178,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
 
 <script>
 {
+const FORM = String(window.TSI_WAITLIST_FORM || '').trim();
+if (/^https:\/\/forms\.(office\.com|cloud\.microsoft)\//.test(FORM)) {
+  const embed = FORM + (FORM.includes('?') ? '&' : '?') + 'embed=true';
+  document.getElementById('wlbox').innerHTML = `<iframe src="${embed.replace(/"/g, '&quot;')}" title="Science Inspect waitlist form" style="width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:#fff" loading="lazy" allowfullscreen></iframe><p style="margin:8px 0 0;font-size:13px;color:var(--mute)">Form not showing? <a href="${FORM.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Open the waitlist form in a new tab</a>.</p>`;
+}
 const f = document.getElementById('wf'), er = document.getElementById('er');
+if (f) {
 ['em', 'fd'].forEach(id => document.getElementById(id).addEventListener('input', () => er.textContent = ''));
 f.addEventListener('submit', e => {
   e.preventDefault();
@@ -180,6 +194,7 @@ f.addEventListener('submit', e => {
   const box = document.getElementById('wlbox');
   box.innerHTML = '<div class="ok"><b>You\'re on the list.</b><p style="margin:6px 0 0;color:var(--mute)">This is a mock: your details stayed in this browser. Meanwhile, try the prototype.</p><p style="margin:14px 0 0"><a class="btn pri" href="app.html">Open the app →</a></p></div>';
 });
+}
 }
 </script>
 </body></html>

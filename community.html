@@ -17,18 +17,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 a{color:var(--save)}button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--save);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script src="common.js"></script>
+</head><body>
 
 <style>
-header{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+header{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 20px}
+.brand{flex:1 1 320px}.hright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+nav.sub{border-bottom:0;margin-top:6px}nav.sub a{padding:6px 12px;border-bottom-width:2px;font-size:14px}
 header h1{margin:0;font:800 28px/1 Archivo;font-stretch:118%}header h1 a{color:inherit;text-decoration:none}
 header .mock{font-size:13px;color:var(--mute);background:var(--soft);padding:4px 10px;border-radius:99px}
 nav.tabs{max-width:1180px;margin:14px auto 0;padding:0 max(4vw,16px);display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 nav.tabs a{flex:none;padding:10px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 </style>
-<header><h1><a href="index.html">Science Inspect</a></h1><span class="mock">Sample community: every person, lab and post here is made up</span></header>
-<nav class="tabs" aria-label="Community sections"><a href="#feed">Feed</a><a href="#lab-okafor">Lab page</a><a href="#p-you">Your profile</a><a href="#tree">Research family tree</a><a href="app.html">Paper swipe →</a></nav>
+<header><div class="brand"><h1><a href="index.html">Science Inspect</a></h1><form class="hs" role="search"><input type="search" placeholder="Search 200M+ papers" aria-label="Search papers"><button>Search</button></form></div>
+<div class="hright"><div id="acct" class="acct"></div><span class="mock">Sample community: people and posts here are made up, except labs and accounts you create</span></div></header>
+<nav class="tabs" aria-label="App sections"><a href="app.html#feed">Feed</a><a href="app.html#search">Search</a><a href="app.html#map">Connections</a><a href="app.html#library">Library</a><a href="#feed" aria-current="page" data-top>Community</a></nav>
+<nav class="tabs sub" aria-label="Community sections"><a href="#feed">Posts</a><a href="#lab-okafor" id="labTab">Lab page</a><a href="#p-you">Your profile</a><a href="#tree">Research family tree</a></nav>
 
 <style>
 .wrap{max-width:1180px;margin:auto;padding:22px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,36px)}
@@ -118,6 +124,18 @@ const P = {
   kim: { name: 'Hana Kim', role: 'Undergraduate researcher', lab: 'okafor', joined: '2026-01', interests: ['Western blots'] },
   diaz: { name: 'Leo Diaz', role: 'High school intern', lab: 'okafor', joined: '2026-07', interests: ['Microscopy'] },
 };
+// signed-in user and labs created in this browser (demo accounts from common.js)
+const U = window.TSIAuth ? TSIAuth.user() : null;
+if (U) { P.you.name = U.name; P.you.role = U.role; if (U.inst) P.you.inst = U.inst; }
+if (U && U.lab && LABS[U.lab] === undefined && !TSIAuth.lab(U.lab)) U.lab = null;
+if (U && U.lab && U.labStatus !== 'pending') P.you.lab = U.lab; else if (U) P.you.lab = null;
+if (window.TSIAuth) TSIAuth.labs().filter(l => !l.sample).forEach(l => {
+  const piIsYou = U && l.owner === U.email && U.role === 'Principal investigator';
+  const piId = piIsYou ? 'you' : 'pi-' + l.id;
+  if (!piIsYou) P[piId] = { name: l.pi, role: 'Principal investigator', lab: l.id, interests: l.areas.length ? l.areas : ['Research'] };
+  l.members.forEach((em, i) => { if (U && em === U.email) return; const a = TSIAuth.account(em); if (a) P['m-' + l.id + '-' + i] = { name: a.name, role: a.role, lab: l.id, interests: ['Research'], joined: a.joined }; });
+  LABS[l.id] = { name: l.name, inst: l.inst, pi: piId, blurb: l.blurb || 'A new lab page on Science Inspect.', areas: l.areas.length ? l.areas : ['New lab'], followers: 0, user: l };
+});
 Object.keys(P).forEach((id, i) => { P[id].id = id; P[id].c = COL[i % COL.length]; });
 // mentor -> trainee edges; collab edges are dashed
 const EDGES = [
@@ -191,6 +209,18 @@ function feed() {
   };
 }
 
+function joinBlock(id, L) {
+  const box = inner => `<div class="box" style="margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">${inner}</div>`;
+  if (!U) return box(`<span class="sm">Work here? Log in or sign up to connect to this lab.</span><a class="btn pri" style="display:inline-grid;place-items:center;text-decoration:none" href="account.html#signup">Sign up to join</a>`);
+  if (L.user && L.user.owner === U.email) {
+    const reqs = L.user.requests.map(em => [em, TSIAuth.account(em)]).filter(x => x[1]);
+    return `<div class="box" style="margin-top:16px"><b>You manage this lab page.</b><div class="sm">People who ask to join appear here for you to approve.</div>${reqs.length ? reqs.map(([em, a]) => `<div class="rl">${av({ c: '#5d5b66', name: a.name, id: 'x' })}<div><b>${esc(a.name)}</b><div class="sm">${esc(a.role)}${a.inst ? ' · ' + esc(a.inst) : ''}</div></div><button class="btn pri" data-approve="${esc(id)}|${esc(em)}">Approve</button></div>`).join('') : '<div class="sm" style="margin-top:8px">No pending requests.</div>'}</div>`;
+  }
+  if (U.lab === id && U.labStatus === 'pending') return box(`<span><b>Request sent.</b> <span class="sm">The lab admin will approve you${L.user ? '' : ' (this is a sample lab, so the request stays pending)'}.</span></span>`);
+  if (U.lab === id) return box(`<span><b>You're a member of this lab.</b></span>`);
+  return box(`<span class="sm">${U.lab ? 'You are already connected to another lab. Joining this one replaces it.' : 'Do you work here?'}</span><button class="btn pri" data-join="${esc(id)}">Request to join</button>`);
+}
+
 function lab(id) {
   const L = LABS[id]; if (!L) return feed();
   const mem = Object.values(P).filter(p => p.lab === id);
@@ -201,6 +231,7 @@ function lab(id) {
   <div class="hero">${av(pi, 'lg')}<div><h2>${esc(L.name)}</h2><div class="sm">${esc(L.inst)} · PI ${plink(pi)} · ${(L.followers + (ST.follow[id] ? 1 : 0)).toLocaleString()} followers</div><div class="tags">${L.areas.map(a => `<span class="chip">${esc(a)}</span>`).join('')}</div></div>
   <button class="btn ${ST.follow[id] ? '' : 'pri'}" data-follow="${id}" aria-pressed="${!!ST.follow[id]}">${ST.follow[id] ? 'Following' : 'Follow lab'}</button></div>
   <p style="margin:0;max-width:65ch">${esc(L.blurb)}</p>
+  ${joinBlock(id, L)}
   <div class="sect"><h2 class="sec">People</h2><div class="grid">${mem.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)).map(p => `<div class="mem">${av(p)}<div><a href="#p-${p.id}">${esc(p.name)}</a> ${p.isNew ? '<span class="chip new">New</span>' : ''}<div class="sm">${esc(p.role)}${p.joined ? ' · since ' + esc(p.joined.slice(0, 4)) : ''}</div></div></div>`).join('')}</div></div>
   ${talks.length ? `<div class="sect"><h2 class="sec">Recent talks and papers</h2><div class="feed">${talks.map(postHTML).join('')}</div></div>` : ''}
   ${alumni.length ? `<div class="sect"><h2 class="sec">Lab alumni</h2><div class="grid">${alumni.map(p => `<div class="mem">${av(p)}<div><a href="#p-${p.id}">${esc(p.name)}</a><div class="sm">${esc(p.role)}</div></div></div>`).join('')}</div></div>` : ''}
@@ -260,8 +291,9 @@ function tree() {
 function route() {
   const h = location.hash.slice(1) || 'feed';
   if (h.startsWith('lab-')) lab(h.slice(4)); else if (h.startsWith('p-')) person(h.slice(2)); else if (h === 'tree') tree(); else feed();
-  const cur = h.startsWith('lab-') ? '#lab-okafor' : h === 'p-you' ? '#p-you' : h === 'tree' ? '#tree' : h.startsWith('p-') ? null : '#feed';
-  document.querySelectorAll('nav.tabs a').forEach(a => a.getAttribute('href') === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const myLab = U && U.lab && LABS[U.lab] ? U.lab : 'okafor'; document.getElementById('labTab').setAttribute('href', '#lab-' + myLab);
+  const cur = h.startsWith('lab-') ? '#lab-' + myLab : h === 'p-you' ? '#p-you' : h === 'tree' ? '#tree' : h.startsWith('p-') ? null : '#feed';
+  document.querySelectorAll('nav.sub a').forEach(a => a.getAttribute('href') === cur && (!h.startsWith('lab-') || h === 'lab-' + myLab) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, 0);
 }
 V.addEventListener('click', e => {
@@ -269,6 +301,8 @@ V.addEventListener('click', e => {
   if (b.dataset.like) { ST.likes[b.dataset.like] = !ST.likes[b.dataset.like]; save(); route(); }
   else if (b.dataset.follow) { ST.follow[b.dataset.follow] = !ST.follow[b.dataset.follow]; save(); route(); }
   else if (b.dataset.conn) { ST.connect[b.dataset.conn] = !ST.connect[b.dataset.conn]; save(); route(); }
+  else if (b.dataset.join) { TSIAuth.joinLab(b.dataset.join); location.reload(); }
+  else if (b.dataset.approve) { const [l, em] = b.dataset.approve.split('|'); TSIAuth.approve(l, em); location.reload(); }
 });
 addEventListener('hashchange', route);
 route();

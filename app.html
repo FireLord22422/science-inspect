@@ -23,16 +23,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--save);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script src="common.js"></script>
+</head><body>
 <style>
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:22px max(4vw,16px) 6px;max-width:1240px;margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;padding:20px max(4vw,16px) 6px;max-width:1240px;margin:auto}
+.brand{flex:1 1 320px}.hright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 header h1{margin:0;font:800 30px/1.05 Archivo;font-stretch:118%;letter-spacing:-.01em}
 header h1 a{color:inherit;text-decoration:none}
 header p{margin:0;color:var(--mute);font-size:14px}
-.src{margin-left:auto;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.src{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
 .src.live{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
 </style>
-<header><h1><a href="index.html">Science Inspect</a></h1><p>Swipe to train your feed · <a href="community.html">Community</a></p><span class="src" id="srcBadge">Demo library</span></header>
+<header><div class="brand"><h1><a href="index.html">Science Inspect</a></h1><form class="hs" id="hs" role="search"><input id="hq" type="search" placeholder="Search 200M+ papers" aria-label="Search papers"><button>Search</button></form></div>
+<div class="hright"><div id="acct" class="acct"></div><span class="src" id="srcBadge">Demo library</span></div></header>
 
 <style>
 main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:12px max(4vw,16px) 40px;max-width:1240px;margin:auto}
@@ -81,7 +85,7 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 .tap{font-size:12px;color:var(--mute)}
 .conn{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--mute)}
 </style>
-<nav class="tabs" aria-label="App sections"><a href="#feed">Feed</a><a href="#search">Search</a><a href="#map">Connections</a></nav>
+<nav class="tabs" aria-label="App sections"><a href="#feed">Feed</a><a href="#search">Search</a><a href="#map">Connections</a><a href="#library">Library</a><a href="community.html">Community</a></nav>
 <main id="vFeed">
 <section aria-label="Paper feed">
   <div class="deck" id="deck"></div>
@@ -153,7 +157,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
   <div class="stats"><div><b id="nSeen">0</b><span>seen</span></div><div><b id="nSaved">0</b><span>saved</span></div><div><b id="nRate">–</b><span>save rate</span></div></div>
   <div class="blk"><h3>Your research profile</h3><p class="sub">Separate interest clusters, so one topic doesn't wash out another. Bars show how strongly each one pulls the feed.</p><div id="clusters"></div></div>
   <div class="blk lrn"><h3>What your feed has learned</h3><p class="sub">Learned from how you react to each card: how long you look, what you open, save or skip. Each bar is how much that signal now counts for you.</p><div id="learned"></div></div>
-  <div class="blk"><h3>Library</h3><p class="sub">Saved papers, with "Read now" ones first.</p><ul class="lib" id="lib"></ul></div>
+  <div class="blk"><h3>Recently saved</h3><p class="sub">Your five latest saves. <a href="#library">Open your library</a> to search, sort and export them.</p><ul class="lib" id="lib"></ul></div>
   <button class="reset" id="bReset">Start over</button>
   <p class="credit" id="credit"></p>
 </aside>
@@ -169,6 +173,17 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
   </div>
   <p class="sub" id="sMsg" style="color:var(--mute);margin:6px 0 0">"Best match for you" works like PubMed's Best Match: it takes the search engine's top results and re-ranks them with your feed's model, plus how new and how cited each paper is.</p>
   <ul class="res" id="sRes"></ul>
+</section>
+
+<section class="view" id="vLibrary" hidden aria-label="Your library">
+  <div class="sbar"><input id="lq" type="search" placeholder="Search your library by title, author, journal or summary" aria-label="Search your library" maxlength="120"></div>
+  <div class="opts">
+    <label>Sort <select id="lSort"><option value="saved">Recently saved</option><option value="new">Newest</option><option value="cites">Most cited</option><option value="title">Title A–Z</option></select></label>
+    <label>Show <select id="lShow"><option value="all">All saved</option><option value="read">"Read now" only</option><option value="free">Free to read</option></select></label>
+    <button id="lBib">Export BibTeX</button><button id="lCsv">Export CSV (Excel)</button>
+  </div>
+  <p class="sub" id="lMsg" style="color:var(--mute);margin:6px 0 0"></p>
+  <ul class="res" id="lRes"></ul>
 </section>
 
 <section class="view" id="vMap" hidden aria-label="Connections between papers and topics">
@@ -516,7 +531,7 @@ function panel() {
     + (srcs.length ? `<h4>Suggestions you save most</h4>${srcs.slice(0, 3).map(([k, r]) => `<span class="pill">${esc(srcName[k] || k)} · ${Math.round(r * 100)}%</span>`).join('')}` : '')
     + (S.mute.length ? `<h4>Hidden topics</h4>${S.mute.map((t, i) => `<span class="pill">${esc(t)}<button data-unmute="${i}">Show again</button></span>`).join('')}` : '');
   $('learned').querySelectorAll('[data-unmute]').forEach(b => b.onclick = () => { S.mute.splice(+b.dataset.unmute, 1); persist(); cur = null; render(); });
-  const ids = [...S.read, ...S.saved.filter(id => !S.read.includes(id))].filter(id => DB[id]);
+  const ids = S.saved.filter(id => DB[id]).slice(0, 5);
   $('lib').innerHTML = ids.length ? ids.map(id => {
     const p = DB[id];
     const main = p.pmid && !live() ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid || p.id)}/` : live() ? `https://www.semanticscholar.org/paper/${encodeURIComponent(p.id)}` : `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.id)}/`;
@@ -533,8 +548,9 @@ function panel() {
 let view = 'feed';
 function route() {
   const h = location.hash.slice(1);
-  view = ['search', 'map'].includes(h) ? h : 'feed';
-  $('vFeed').hidden = view !== 'feed'; $('vSearch').hidden = view !== 'search'; $('vMap').hidden = view !== 'map';
+  view = ['search', 'map', 'library'].includes(h) ? h : 'feed';
+  $('vFeed').hidden = view !== 'feed'; $('vSearch').hidden = view !== 'search'; $('vMap').hidden = view !== 'map'; $('vLibrary').hidden = view !== 'library';
+  if (view === 'library') renderLibrary();
   document.querySelectorAll('nav.tabs a').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (view === 'map') drawMap();
   if (view === 'feed') render();
@@ -587,6 +603,45 @@ $('sRes').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.save) { saveExternal(DB[b.dataset.save], 'search'); showResults(); }
   if (b.dataset.mapit) openMap(b.dataset.mapit);
+};
+
+// search box under the logo: runs a search right here
+window.TSISearch = q => { $('q').value = q; $('hq').value = q; if (location.hash !== '#search') location.hash = 'search'; doSearch(q); };
+
+// ---------------- library ----------------
+function libItems() {
+  const q = $('lq').value.trim().toLowerCase(), show = $('lShow').value, sort = $('lSort').value;
+  let items = S.saved.map((id, i) => ({ p: DB[id], i })).filter(x => x.p);
+  if (show === 'read') items = items.filter(x => S.read.includes(x.p.id));
+  if (show === 'free') items = items.filter(x => x.p.pmc || x.p.pdf);
+  if (q) { const qt = tok(q); items = items.filter(x => { const hay = tok([x.p.title, x.p.authors, x.p.journal, x.p.tldr, x.p.topic, (x.p.tags || []).join(' ')].join(' ')); return qt.every(t => hay.some(h => h.startsWith(t))); }); }
+  const key = { saved: x => x.i, new: x => -(x.p.year || 0), cites: x => -(x.p.cites || 0), title: x => 0 }[sort];
+  items.sort((a, b) => sort === 'title' ? a.p.title.localeCompare(b.p.title) : key(a) - key(b));
+  return items;
+}
+function paperLink(p) { return live() || !/^\d+$/.test(p.id) ? `https://www.semanticscholar.org/paper/${encodeURIComponent(p.id)}` : `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.id)}/`; }
+function renderLibrary() {
+  const items = libItems(), total = S.saved.filter(id => DB[id]).length;
+  $('lMsg').textContent = total ? `${items.length} of ${total} saved paper${total === 1 ? '' : 's'}${$('lq').value.trim() ? ` match "${$('lq').value.trim()}"` : ''}.` : 'Nothing saved yet. Save papers from the feed, search or connections map and they appear here.';
+  $('lRes').innerHTML = items.map(({ p }) => `<li><div><a class="t" style="color:var(--ink);text-decoration:none" href="${paperLink(p)}" target="_blank" rel="noopener">${esc(p.title)}</a><div class="meta">${esc(p.authors)} · ${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl">${esc(p.tldr)}</p>` : ''}
+    <div style="margin-top:6px">${S.read.includes(p.id) ? '<span class="badge" style="color:var(--read)">Read now</span>' : ''}<span class="badge">${esc(short(p.topic || '', 40))}</span>${p.pmc ? `<a class="badge" style="color:var(--ok);text-decoration:none" href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(p.pmc)}/" target="_blank" rel="noopener">Free full text</a>` : ''}${p.pdf && /^https?:\/\//.test(p.pdf) ? `<a class="badge" style="color:var(--ok);text-decoration:none" href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div></div>
+    <div class="acts3"><button data-mapit="${esc(p.id)}">Map connections</button><button data-rm="${esc(p.id)}">Remove</button></div></li>`).join('');
+}
+$('lq').oninput = renderLibrary; $('lSort').onchange = renderLibrary; $('lShow').onchange = renderLibrary;
+$('lRes').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mapit) openMap(b.dataset.mapit);
+  if (b.dataset.rm) { hist.push(JSON.stringify(S)); S.saved = S.saved.filter(id => id !== b.dataset.rm); S.read = S.read.filter(id => id !== b.dataset.rm); delete S.keep[b.dataset.rm]; persist(); renderLibrary(); panel(); } };
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+$('lBib').onclick = () => {
+  const items = libItems(); if (!items.length) { $('lMsg').textContent = 'Nothing to export yet.'; return; }
+  const used = {}, clean = s => String(s || '').replace(/[{}\\]/g, '');
+  download('science-inspect-library.bib', items.map(({ p }) => { let k = (firstSurname(p.authors) || 'paper').replace(/[^A-Za-z]/g, '') + (p.year || ''); used[k] = (used[k] || 0) + 1; if (used[k] > 1) k += String.fromCharCode(96 + used[k]);
+    return `@article{${k},\n  title = {${clean(p.title)}},\n  author = {${clean(String(p.authors).replace(/\s*(…|\.\.\.)\s*/, ' and others and '))}},\n  journal = {${clean(p.journal)}},\n  year = {${p.year || ''}}${p.doi ? `,\n  doi = {${clean(p.doi)}}` : ''}${/^\d+$/.test(p.pmid || (live() ? '' : p.id)) ? `,\n  pmid = {${p.pmid || p.id}}` : ''}\n}`; }).join('\n\n') + '\n', 'application/x-bibtex');
+};
+$('lCsv').onclick = () => {
+  const items = libItems(); if (!items.length) { $('lMsg').textContent = 'Nothing to export yet.'; return; }
+  const c = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  download('science-inspect-library.csv', '\ufeff' + [['Title', 'Authors', 'Journal', 'Year', 'Citations', 'DOI', 'Link', 'Read now'].map(c).join(','), ...items.map(({ p }) => [p.title, p.authors, p.journal, p.year, p.cites || '', p.doi || '', paperLink(p), S.read.includes(p.id) ? 'yes' : ''].map(c).join(','))].join('\r\n'), 'text/csv');
 };
 
 // ---------------- connections map (Connected Papers style) ----------------
@@ -719,6 +774,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') act('save'); else if (e.key === 'ArrowLeft') act('pass'); else if (e.key === 'ArrowUp') { e.preventDefault(); act('read'); }
 });
 route();
+{ const q0 = new URLSearchParams(location.search).get('q'); if (q0) { history.replaceState(null, '', location.pathname + '#search'); window.TSISearch(q0.slice(0, 200)); } }
 }
 </script>
 </body></html>
