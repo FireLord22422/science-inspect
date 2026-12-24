@@ -77,7 +77,36 @@
     nav.main a svg{display:block}nav.main a[aria-current=page]{color:var(--save)!important}
     body{padding-bottom:84px}
     .acct{gap:6px}.acct a{min-height:36px;padding:0 10px;font-size:13px}.acct a:not(.pri){border:0;padding:0 4px;text-decoration:underline}.theme select{max-width:128px;min-height:36px}.hs{margin-top:6px}
-  }`;
+  }
+  html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.snav::-webkit-scrollbar,nav.tabs::-webkit-scrollbar{display:none}.snav,nav.tabs{scrollbar-width:none}
+  .snav{position:fixed;top:0;left:0;bottom:0;z-index:40;width:236px;display:flex;flex-direction:column;gap:4px;padding:22px 14px 18px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}
+  .snav .slogo{font:800 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:118%;letter-spacing:-.01em;color:var(--ink);text-decoration:none;padding:0 10px 14px}
+  .snav a.si,.snav button.si{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:15px;text-decoration:none;text-align:left;cursor:pointer}
+  .snav .si:hover{background:var(--soft)}.snav .si[aria-current=page]{background:var(--soft);color:var(--save)}
+  .snav .si svg{flex:none}.snav .chev{margin-left:auto;transition:transform .2s}.snav button[aria-expanded=true] .chev{transform:rotate(90deg)}
+  .snav .sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 4px 22px;padding-left:12px;border-left:2px solid var(--line)}.snav .sub[hidden]{display:none}
+  .snav .sub a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}.snav .sub a:hover{background:var(--soft);color:var(--ink)}.snav .sub a[aria-current=page]{color:var(--save);background:var(--soft)}
+  .snav .sfoot{margin-top:auto;padding:14px 6px 0;border-top:1px solid var(--line)}.snav .acct{flex-direction:column;align-items:stretch;gap:8px}.snav .acct a,.snav .acct button{justify-content:center}.snav .acct .who{padding:0 4px}
+  .snav .theme{flex-wrap:nowrap;gap:8px}.snav .theme label{display:flex;flex:1;font-size:0}.snav .theme select{flex:1;width:100%;max-width:none;font-size:13px}
+  .menuBtn{display:none;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;place-items:center}
+  .sideShade{display:none}
+  @media (min-width:900px){
+    body.has-side{padding-left:236px}body.has-side nav.main,body.has-side nav.sub,body.has-side header h1,body.has-side header .menuBtn{display:none!important}
+    body.has-side header{align-items:center}body.has-side header .hs{margin-top:0}
+    body.has-side header,body.has-side main,body.has-side .view,body.has-side .wrap{max-width:1640px;padding-left:clamp(24px,3vw,56px);padding-right:clamp(24px,3vw,56px)}
+    body.has-side header{padding-top:24px;padding-bottom:12px}body.has-side header .hs{max-width:640px}body.has-side header .hs input,body.has-side header .hs button{min-height:46px}
+    body.has-side main{gap:clamp(24px,3.5vw,64px)}body.has-side .deck{height:clamp(420px,calc(100vh - 340px),660px)}
+    body.has-side .wrap{grid-template-columns:minmax(0,1fr) 360px}
+  }
+  @media (min-width:1280px){
+    body.has-side .card{padding:30px 32px}body.has-side .card h2{font-size:clamp(26px,2vw,34px)}body.has-side .stories a{width:76px;font-size:12px}body.has-side .stories .ring{width:66px;height:66px}
+  }
+  @media (max-width:899px){
+    .snav{transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgb(0 0 0 / .25);width:min(280px,84vw)}
+    body.side-open .snav{transform:none}body.side-open .sideShade{display:block;position:fixed;inset:0;z-index:39;background:rgb(0 0 0 / .35)}
+    body.has-side .menuBtn{display:grid}body.has-side header h1{display:flex;align-items:center;gap:10px}
+  }
+`;
   document.head.appendChild(themeCss);
   // Plus Jakarta Sans for the Sunrise/Midnight theme
   const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'; document.head.appendChild(font);
@@ -114,6 +143,7 @@
       const k = a.textContent.trim().toLowerCase();
       if (ICONS[k] && !a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`);
     });
+    buildSide();
     // lab and people "stories" strip, where a page asks for it
     document.querySelectorAll('[data-stories]').forEach(TSIAuth.stories);
     const box = document.getElementById('acct'); if (!box) return;
@@ -128,6 +158,51 @@
     }
     document.getElementById('thPal').onchange = e => { TSIAuth.theme.set(e.target.value, null); if (window.TSIThemeChanged) window.TSIThemeChanged(); };
     document.getElementById('thMode').onchange = e => { TSIAuth.theme.set(null, e.target.value); if (window.TSIThemeChanged) window.TSIThemeChanged(); };
+  }
+  // Left sidebar: logo, sections, Community (collapsible), theme and account.
+  // Wide screens: always shown. Narrow screens: opens from the menu button in the header.
+  function buildSide() {
+    const main = document.querySelector('nav.main'); if (!main || document.querySelector('.snav')) return;
+    const subNav = document.querySelector('nav.sub');
+    const svg = k => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+    const u = TSIAuth.user(), myLab = u && u.lab ? u.lab : 'okafor';
+    const subs = subNav ? [...subNav.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.textContent.trim()])
+      : [['community.html#feed', 'Posts'], ['community.html#lab-' + myLab, 'Lab page'], ['community.html#p-you', 'Your profile'], ['community.html#tree', 'Research family tree']];
+    const onComm = !!subNav, KEY = 'tsi-comm-open';
+    const open = onComm || get(KEY, false);
+    let html = `<a class="slogo" href="index.html">Science Inspect</a><nav aria-label="Sections">`;
+    main.querySelectorAll('a').forEach(a => {
+      const k = a.textContent.trim().toLowerCase();
+      if (k === 'community') return;
+      html += `<a class="si" data-mirror="${esc(a.getAttribute('href'))}" href="${esc(a.getAttribute('href'))}">${svg(k)}${esc(a.textContent.trim())}</a>`;
+    });
+    html += `<button type="button" class="si" id="commBtn" aria-expanded="${open}" aria-controls="commSub">${svg('community')}Community<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`
+      + `<div class="sub" id="commSub"${open ? '' : ' hidden'}>` + subs.map(([h, t]) => `<a data-mirror-sub="${esc(t)}" href="${esc(h)}">${esc(t)}</a>`).join('') + `</div></nav><div class="sfoot"></div>`;
+    const side = document.createElement('aside'); side.className = 'snav'; side.id = 'snav'; side.innerHTML = html;
+    const shade = document.createElement('div'); shade.className = 'sideShade';
+    document.body.prepend(shade); document.body.prepend(side); document.body.classList.add('has-side');
+    // account and theme controls live at the bottom of the sidebar
+    const acct = document.getElementById('acct'); if (acct) side.querySelector('.sfoot').appendChild(acct);
+    const btn = side.querySelector('#commBtn'), sub = side.querySelector('#commSub');
+    btn.onclick = () => { const o = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', o); sub.hidden = !o; set(KEY, o); };
+    // menu button for narrow screens
+    const h1 = document.querySelector('header h1');
+    if (h1) {
+      const m = document.createElement('button'); m.type = 'button'; m.className = 'menuBtn'; m.setAttribute('aria-label', 'Open menu'); m.setAttribute('aria-controls', 'snav');
+      m.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+      h1.prepend(m);
+      const close = () => document.body.classList.remove('side-open');
+      m.onclick = e => { e.preventDefault(); document.body.classList.add('side-open'); side.querySelector('a,button').focus(); };
+      shade.onclick = close; side.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    }
+    // keep the sidebar's current page in step with the page's own tabs
+    const sync = () => {
+      side.querySelectorAll('[data-mirror]').forEach(a => { const t = main.querySelector(`a[href="${a.dataset.mirror}"]`); t && t.hasAttribute('aria-current') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+      if (subNav) side.querySelectorAll('[data-mirror-sub]').forEach(a => { const t = [...subNav.querySelectorAll('a')].find(x => x.textContent.trim() === a.dataset.mirrorSub); if (!t) return; a.setAttribute('href', t.getAttribute('href')); t.hasAttribute('aria-current') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    };
+    const mo = new MutationObserver(sync); mo.observe(main, { subtree: true, attributes: true }); if (subNav) mo.observe(subNav, { subtree: true, attributes: true });
+    sync();
   }
   const COLS = ['#3b2fc9', '#0f7a63', '#8a3fb0', '#b0611a', '#2f6690', '#a3361a'];
   TSIAuth.stories = el => {
