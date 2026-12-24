@@ -18,6 +18,11 @@ a{color:var(--save)}button{font:inherit;color:inherit;cursor:pointer}[hidden]{di
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--save);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+  // Paste your Microsoft Form's share link for feedback here (forms.office.com or forms.cloud.microsoft).
+  // Responses then land in that form's Excel sheet. Leave empty to show the sample form.
+  window.TSI_FEEDBACK_FORM = "";
+</script>
 <script src="common.js"></script>
 </head><body>
 <style>
@@ -47,6 +52,11 @@ textarea{padding:12px 14px;min-height:90px;resize:vertical}
 .labs{list-style:none;margin:0;padding:0}.labs li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 .labs li b{display:block}.labs li span{color:var(--mute);font-size:14px}.labs button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;flex:none}
 .done{border:1px solid var(--line);border-radius:16px;padding:18px}
+.fb{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}.fb h2{font-size:24px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 14px}.kinds legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+.kinds label{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;font-size:14px;cursor:pointer}
+.kinds input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.kinds label:has(input:checked){border-color:var(--save);color:var(--save);background:var(--soft)}.kinds label:has(input:focus-visible){outline:2px solid var(--save);outline-offset:2px}
+.fbok{background:var(--soft);border-radius:14px;padding:16px;margin:0}
 </style>
 <header>
   <div class="brand"><h1><a href="index.html">Science Inspect</a></h1><form class="hs" role="search"><input type="search" placeholder="Search papers" aria-label="Search papers"><button>Search</button></form></div>
@@ -108,6 +118,25 @@ textarea{padding:12px 14px;min-height:90px;resize:vertical}
   </section>
 
   <section id="vDone" hidden><div class="done" id="doneBox"></div></section>
+
+  <section class="fb" id="feedback" aria-labelledby="fbTitle">
+    <h2 id="fbTitle">Send us feedback</h2>
+    <p class="lede">Found a bug, missing a feature, or love something? Tell us. It helps decide what we build next.</p>
+    <div id="fbBox">
+      <form id="fFb" novalidate>
+        <fieldset class="kinds"><legend>What kind of feedback?</legend>
+          <label><input type="radio" name="fbKind" value="Idea" checked>Idea</label>
+          <label><input type="radio" name="fbKind" value="Problem">Something's broken</label>
+          <label><input type="radio" name="fbKind" value="Praise">Something I liked</label>
+          <label><input type="radio" name="fbKind" value="Other">Other</label>
+        </fieldset>
+        <label>Your feedback<textarea id="fbMsg" maxlength="2000" placeholder="What happened, or what would you like to see?"></textarea></label>
+        <label>Email <small>Optional, if you'd like a reply</small><input id="fbEmail" type="email" autocomplete="email" maxlength="120"></label>
+        <p class="err" id="fbErr" role="alert"></p>
+        <button class="pri" type="submit">Send feedback</button>
+      </form>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -166,6 +195,29 @@ function listLabs() {
 $('labQ').oninput = listLabs;
 $('labList').onclick = e => { const b = e.target.closest('[data-join]'); if (!b) return; TSIAuth.joinLab(b.dataset.join); location.href = 'community.html#lab-' + b.dataset.join; };
 addEventListener('hashchange', show); show();
+}
+</script>
+<script>
+{
+const FORM = String(window.TSI_FEEDBACK_FORM || '').trim();
+const box = document.getElementById('fbBox');
+if (/^https:\/\/forms\.(office\.com|cloud\.microsoft)\//.test(FORM)) {
+  const embed = FORM + (FORM.includes('?') ? '&' : '?') + 'embed=true';
+  box.innerHTML = `<iframe src="${embed.replace(/"/g, '&quot;')}" title="Science Inspect feedback form" style="width:100%;height:640px;border:1px solid var(--line);border-radius:14px;background:#fff" loading="lazy" allowfullscreen></iframe><p style="margin:8px 0 0;font-size:13px;color:var(--mute)">Form not showing? <a href="${FORM.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Open the feedback form in a new tab</a>.</p>`;
+} else {
+  const f = document.getElementById('fFb'), err = document.getElementById('fbErr'), msg = document.getElementById('fbMsg'), em = document.getElementById('fbEmail');
+  [msg, em].forEach(x => x.addEventListener('input', () => err.textContent = ''));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = msg.value.trim(), mail = em.value.trim();
+    if (text.length < 5) { err.textContent = 'Please write a few words of feedback.'; msg.focus(); return; }
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = "That email doesn't look right. Check it, or leave it empty."; em.focus(); return; }
+    let list = []; try { list = JSON.parse(localStorage.getItem('tsi-feedback')) || []; } catch (x) {}
+    list.push({ kind: f.fbKind.value, text, email: mail, at: new Date().toISOString() });
+    try { localStorage.setItem('tsi-feedback', JSON.stringify(list.slice(-50))); } catch (x) {}
+    box.innerHTML = '<p class="fbok" role="status"><b>Thanks for your feedback!</b><br>In this prototype it is saved in your browser only. Once the feedback form is connected, it will go straight to the team.</p>';
+  });
+}
 }
 </script>
 </body></html>
