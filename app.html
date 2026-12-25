@@ -70,7 +70,34 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 :root[data-palette=sunrise] #top .why{border-color:rgba(255,255,255,.24)}:root[data-palette=sunrise] #top a,:root[data-palette=sunrise] #top .linkbtn{color:#fff}
 :root[data-palette=sunrise] .card.under{background:light-dark(#ffe3d1,#2b1a12);border-color:transparent}
 @media(max-width:640px){header{padding-top:14px}header h1{font-size:26px}.hright{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.hright .src{display:none}.theme label{font-size:0}.theme label select{font-size:13px}
-.deck{height:min(420px,calc(100svh - 392px));min-height:320px}.acts{margin-top:12px}.card{padding:18px}.card h2{font-size:21px;-webkit-line-clamp:4}.tap{display:none}.stories{margin-bottom:0}}
+.deck{height:min(420px,calc(100svh - 442px));min-height:300px}.fbar{margin-bottom:8px}.fbar select{max-width:170px}.acts{margin-top:12px}.card{padding:18px}.card h2{font-size:21px;-webkit-line-clamp:4}.tap{display:none}.stories{margin-bottom:0}}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.fbar label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);min-width:0}
+.fbar select{min-height:40px;max-width:230px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 12px}
+.fbtn{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
+.fbtn[aria-expanded=true]{border-color:var(--save);color:var(--save)}
+.fbtn b{background:var(--save);color:var(--on-save);border-radius:99px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
+.fpanel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:14px}
+.fpanel label{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute)}
+.fpanel select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 10px}
+.fpanel input[type=checkbox]{width:20px;height:20px;accent-color:var(--save)}
+.ftop{flex-basis:100%;display:flex;flex-direction:column;gap:6px}.ftop>span{font-weight:600;color:var(--mute)}
+.ftop .picks button{min-height:36px;padding:5px 12px;font-size:13px}
+dialog.dlg{width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:24px;box-sizing:border-box}
+dialog.dlg::backdrop{background:rgb(0 0 0 / .45)}
+.dlg h2{margin:0 0 6px;font:700 24px/1.15 Archivo,sans-serif;font-stretch:112%}.dlg h3{margin:18px 0 8px;font-size:16px}
+.dlg p.sub{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.5}
+.dlg label{display:grid;gap:6px;font-weight:600;font-size:14px;margin-bottom:12px}.dlg label small{font-weight:400;color:var(--mute)}
+.dlg input:not([type=checkbox]):not([type=file]),.dlg textarea,.dlg select{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box;width:100%}
+.dlg textarea{min-height:96px;resize:vertical}
+.dlg .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.dlg .btns button{min-height:44px;border-radius:99px;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.dlg .btns .pri{background:var(--save);border-color:var(--save);color:var(--on-save)}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plist b{font-size:15px}.plist p{margin:0;font-size:13px;color:var(--mute);grid-column:1}.plist .acts3{display:flex;gap:6px;grid-row:1/3;grid-column:2;align-items:start}
+.plist .acts3 button{min-height:36px;border-radius:99px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.imsg{font-size:14px;margin:4px 0 8px;min-height:1.2em}.imsg ul{margin:6px 0 0;padding-left:18px;color:var(--mute);max-height:120px;overflow:auto}
+.card h2 a.plink{color:inherit;text-decoration:none}.card h2 a.plink:hover,.card h2 a.plink:focus-visible{text-decoration:underline}
+.res a.t{display:block}.res a.t:hover{text-decoration:underline!important}
 .linkbtn{border:0;background:none;color:var(--save);padding:4px;text-decoration:underline;font-size:13px}
 .empty{display:grid;place-items:center;text-align:center;height:100%;border:1px dashed var(--line);border-radius:18px;padding:24px;color:var(--mute)}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--save);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
@@ -98,6 +125,18 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 <main id="vFeed">
 <section aria-label="Paper feed">
   <div class="stories" data-stories aria-label="Labs and updates"></div>
+  <div class="fbar">
+    <label>Project <select id="fProj" aria-label="Focus the feed on a project"></select></label>
+    <button type="button" class="fbtn" id="fToggle" aria-expanded="false" aria-controls="fPanel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span id="fCount"></span></button>
+  </div>
+  <div class="fpanel" id="fPanel" hidden>
+    <label>Published <select id="fSince"><option value="0">Any time</option><option value="2025">Since 2025</option><option value="2023">Last 3 years</option><option value="2021">Last 5 years</option><option value="2016">Last 10 years</option></select></label>
+    <label id="fCitesL">Citations <select id="fCites"><option value="0">Any</option><option value="10">10+</option><option value="100">100+</option><option value="1000">1,000+</option></select></label>
+    <label id="fTypeL">Type <select id="fType"><option value="">Any</option><option value="review">Reviews only</option><option value="research">Original research only</option></select></label>
+    <label><input type="checkbox" id="fFree"> Free to read only</label>
+    <div class="ftop"><span>Only these topics <small style="font-weight:400">(none picked = all)</small></span><div class="picks" id="fTopics"></div></div>
+    <button type="button" class="linkbtn" id="fClear">Clear filters</button>
+  </div>
   <div class="deck" id="deck"></div>
   <div class="acts">
     <button id="bPass" aria-label="Pass">← Pass</button>
@@ -179,6 +218,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
     <label>Sort <select id="sSort"><option value="best">Best match for you</option><option value="rel">Relevance</option><option value="new">Newest</option><option value="cites">Most cited</option></select></label>
     <label>Since <select id="sYear"><option value="0">Any year</option><option>2025</option><option>2022</option><option>2018</option><option>2010</option></select></label>
     <label><input type="checkbox" id="sFree"> Free to read only</label>
+    <label>Rank for <select id="sProj"></select></label>
     <button id="sToFeed" hidden>Swipe these results</button>
   </div>
   <p class="sub" id="sMsg" style="color:var(--mute);margin:6px 0 0">"Best match for you" works like PubMed's Best Match: it takes the search engine's top results and re-ranks them with your feed's model, plus how new and how cited each paper is.</p>
@@ -190,11 +230,34 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
   <div class="opts">
     <label>Sort <select id="lSort"><option value="saved">Recently saved</option><option value="new">Newest</option><option value="cites">Most cited</option><option value="title">Title A–Z</option></select></label>
     <label>Show <select id="lShow"><option value="all">All saved</option><option value="read">"Read now" only</option><option value="free">Free to read</option></select></label>
+    <button id="lImp" style="background:var(--save);border-color:var(--save);color:var(--on-save)">Import library</button><button id="lProj">Projects</button>
     <button id="lBib">Export BibTeX</button><button id="lCsv">Export CSV (Excel)</button>
   </div>
   <p class="sub" id="lMsg" style="color:var(--mute);margin:6px 0 0"></p>
   <ul class="res" id="lRes"></ul>
 </section>
+
+<dialog class="dlg" id="impDlg" aria-labelledby="impTitle">
+  <h2 id="impTitle">Import your library</h2>
+  <p class="sub">Bring the papers you already use from Zotero, Mendeley, EndNote, Paperpile or PubMed. They join your library and teach the feed what you work on, so it starts from your real interests.</p>
+  <label>Choose a file <small>BibTeX (.bib), RIS (.ris), PubMed (.nbib / .txt), CSV, or a text list of DOIs and PubMed IDs</small><input type="file" id="iFile" accept=".bib,.ris,.nbib,.csv,.txt"></label>
+  <label>Or paste references <small>DOIs, PubMed IDs, or a BibTeX / RIS export</small><textarea id="iText" placeholder="10.1038/s41586-020-2649-2&#10;PMID: 33057194"></textarea></label>
+  <label>Add them to a project <select id="iProj"></select></label>
+  <div class="imsg" id="iMsg" role="status"></div>
+  <div class="btns"><button class="pri" id="iGo">Import</button><button id="iClose">Close</button></div>
+  <p class="sub" style="margin-top:12px;font-size:13px">Your file is read in your browser. Only DOIs, PubMed IDs and titles are sent to Semantic Scholar to find the papers.</p>
+</dialog>
+<dialog class="dlg" id="projDlg" aria-labelledby="projTitle">
+  <h2 id="projTitle">Projects</h2>
+  <p class="sub">Describe each project you work on. When you pick a project, the feed and search rank papers by how well they fit its description, and papers you save are filed under it.</p>
+  <ul class="plist" id="projList"></ul>
+  <h3 id="pfHead">New project</h3>
+  <label>Name<input id="pName" maxlength="60" autocomplete="off"></label>
+  <label>Description <small>What the project asks and how. Plain sentences work best.</small><textarea id="pDesc" maxlength="1200" placeholder="e.g. How astrocytes respond to blood–brain barrier injury, using live imaging in mouse cortex."></textarea></label>
+  <label>Key terms <small>Comma-separated. Used to search for papers for this project.</small><input id="pKw" maxlength="240" placeholder="e.g. astrocytes, blood–brain barrier, two-photon imaging"></label>
+  <p class="err" id="pErr" role="alert"></p>
+  <div class="btns"><button class="pri" id="pSave">Save project</button><button id="pNew" hidden>New project</button><button id="pClose">Close</button></div>
+</dialog>
 
 <section class="view" id="vMap" hidden aria-label="Connections between papers and topics">
   <div class="seg" style="max-width:420px"><button id="mPapers" aria-pressed="true">Paper connections</button><button id="mTopics" aria-pressed="false">Topic map</button></div>
@@ -226,11 +289,11 @@ API = (API || window.TSI_API || '').replace(/\/+$/, '');
 
 const FEAT = ['Baseline', 'Matches your interests', 'Like what you saved recently', 'Close to your library', 'Newer papers', 'Free to read', 'Authors you save', 'Highly cited', 'Kinds of suggestions you save', 'Too similar to the last cards'];
 const W0 = [-1.2, 3, 1.2, 1.5, 0.6, 0.4, 1.5, 0.3, 0.8, -2];
-function fresh(mode) { return { mode, started: false, clusters: [], seen: [], saved: [], passed: [], read: [], recent: [], topics: [], offsets: {}, keep: {}, w: W0.slice(), auth: {}, srcStat: {}, short: null, mute: [] }; }
+function fresh(mode) { return { mode, started: false, clusters: [], seen: [], saved: [], passed: [], read: [], recent: [], topics: [], offsets: {}, keep: {}, w: W0.slice(), auth: {}, srcStat: {}, short: null, mute: [], f: { since: 0, free: false, cites: 0, type: '', topics: [] }, projects: [], proj: '', ptag: {}, imp: [], seeds: [] }; }
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S || !S.seen) S = fresh(API ? 'live' : 'demo');
 if (S.mode === 'live' && !API) S = fresh('demo');
-S = Object.assign(fresh(S.mode), S); if (!Array.isArray(S.w) || S.w.length !== W0.length) S.w = W0.slice();
+S = Object.assign(fresh(S.mode), S); S.f = Object.assign(fresh().f, S.f || {}); if (!Array.isArray(S.w) || S.w.length !== W0.length) S.w = W0.slice();
 for (const id in (S.keep || {})) DB[id] = S.keep[id];
 const live = () => S.mode === 'live';
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -255,11 +318,16 @@ function addPapers(list, src, from, topic) {
   return n;
 }
 
+let fruitless = 0;
 async function refill() {
   if (busy || !live()) return;
   busy = true; apiErr = '';
+  const before = candidates().length;
   const jobs = [];
-  const saved = S.saved.slice(0, 10);
+  const pj = activeProj();
+  const tagged = pj ? S.saved.filter(id => S.ptag[id] === pj.id) : [];
+  const saved = (tagged.length ? tagged : S.saved).slice(0, 10).concat(S.seeds.slice(0, 15 - Math.min(10, S.saved.length)));
+  if (pj) { const terms = pj.kw.length ? pj.kw : [pj.name]; const t = terms[(pj.n = (pj.n || 0) + 1) % terms.length]; jobs.push(() => api(`/search?q=${encodeURIComponent(t)}&offset=${S.offsets['p:' + t] || 0}&limit=20`).then(r => { S.offsets['p:' + t] = (S.offsets['p:' + t] || 0) + 20; addPapers(r.papers, 'project', null, pj.name); })); }
   const topics = S.topics.length ? S.topics : BROAD;
   const t = topics[rr % topics.length];
   if (saved.length) {
@@ -275,7 +343,7 @@ async function refill() {
     try { await j(); } catch (e) { apiErr = e.message; }
     if (!cur) render();
   }
-  busy = false; persist();
+  busy = false; fruitless = candidates().length > before ? 0 : fruitless + 1; persist();
   if (!cur) render();
 }
 
@@ -319,24 +387,34 @@ function feats(c) {
   return { f, ck, lp, topA, sim: st(sim), link: st(link), score: sig(dot(S.w, f)) };
 }
 
+const isRev = p => p.review === true;
+const filtersOn = () => { const F = S.f; return (F.since ? 1 : 0) + (F.free ? 1 : 0) + (F.cites ? 1 : 0) + (F.type ? 1 : 0) + (F.topics.length ? 1 : 0); };
+function passes(p) {
+  const F = S.f;
+  return (!F.since || (+p.year || 0) >= F.since) && (!F.free || p.pmc || p.pdf) && (!F.cites || (p.cites || 0) >= F.cites)
+    && (!F.type || (F.type === 'review' ? isRev(p) : !isRev(p))) && (!F.topics.length || F.topics.includes(p.topic));
+}
+const activeProj = () => S.projects.find(x => x.id === S.proj) || null;
 function candidates() {
-  const ok = p => !S.mute.includes(p.topic);
+  const ok = p => !S.mute.includes(p.topic) && passes(p);
   if (!live()) return P.filter(p => !S.seen.includes(p.id) && ok(p)).map(p => ({ p, src: 'corpus' }));
   return pool.filter(x => !S.seen.includes(x.id) && DB[x.id] && ok(DB[x.id])).map(x => ({ p: DB[x.id], src: x.src, from: x.from }));
 }
 
 function pick() {
   const cands = candidates();
-  if (live() && cands.length < 12) refill();
+  if (live() && cands.length < 12 && fruitless < 3) refill();
   if (!cands.length) return null;
-  if (!S.clusters.length) {
+  const pj = activeProj();
+  if (!S.clusters.length && !pj) {
     const shown = {}; S.seen.forEach(id => { const t = DB[id] && DB[id].topic; shown[t] = (shown[t] || 0) + 1; });
     const ts = [...new Set(cands.map(c => c.p.topic))].sort((a, b) => (shown[a] || 0) - (shown[b] || 0));
     const c = cands.filter(x => x.p.topic === ts[0]); const x = c[Math.floor(Math.random() * c.length)];
     return { ...x, why: 'Calibrating: showing a spread of fields until you save something', wild: false };
   }
-  const scored = cands.map(c => ({ ...c, x: feats(c) })).sort((a, b) => b.x.score - a.x.score);
-  if (S.seen.length > 2 && Math.random() < 0.15 && scored.length > 6) {
+  const st = v => live() ? Math.max(0, (v - 0.6) / 0.4) : Math.max(0, v);
+  const scored = cands.map(c => { const x = feats(c); const ps = pj ? st(dot(pj.v, c.p.v)) : 0; return { ...c, x, ps, rank: pj ? 0.4 * x.score + 0.6 * ps : x.score }; }).sort((a, b) => b.rank - a.rank);
+  if (!pj && S.seen.length > 2 && Math.random() < 0.15 && scored.length > 6) {
     const ex = scored.filter(c => c.src === 'explore');
     const lower = ex.length ? ex : scored.slice(Math.floor(scored.length / 2));
     const c = lower[Math.floor(Math.random() * lower.length)];
@@ -348,7 +426,8 @@ function pick() {
   const contrib = x.f.map((v, i) => i === 0 || i === 9 ? -Infinity : S.w[i] * v);
   const top = contrib.indexOf(Math.max(...contrib));
   let why;
-  if (c.src === 'refs' && from) why = `Foundational: cited by ${from}, which you saved`;
+  if (pj && c.ps > 0.25 && (c.ps * 0.6 > x.score * 0.4 || !S.clusters.length)) why = `Fits your project <b>${esc(pj.name)}</b>`;
+  else if (c.src === 'refs' && from) why = `Foundational: cited by ${from}, which you saved`;
   else if (c.src === 'cites' && from) why = `Follow-up: builds on ${from}, which you saved`;
   else if (top === 6 && x.topA) why = `By an author you keep saving: <b>${esc(x.topA)}</b>`;
   else if (top === 2) why = `Like what you've been saving lately`;
@@ -367,12 +446,12 @@ function cardHTML(c) {
   const p = c.p, tags = (p.tags || []).slice(0, 3);
   return `<span class="stamp s">SAVE</span><span class="stamp p">PASS</span><span class="stamp r">READ NOW</span>
   <div class="row"><span class="chip">${esc(short(p.topic, 40))}</span>${p.pmc || p.pdf ? '<span class="chip oa">Free to read</span>' : '<span class="chip">Check library access</span>'}${c.wild ? '<span class="chip wild">Wildcard</span>' : ''}${p.review ? '<span class="chip">Review</span>' : ''}</div>
-  <h2>${esc(p.title)}</h2>
+  <h2><a class="plink" href="${esc(paperLink(p))}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
   ${p.tldr ? `<p class="tldr"><small>TLDR</small>${esc(p.tldr)}</p>` : ''}
   <div class="meta">${esc(p.authors)}${p.nauth > 2 ? ` · ${p.nauth} authors` : ''}<br>${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>
   ${!p.tldr && tags.length ? `<div class="row">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
-  <div class="more">${(p.tags || []).length ? `<div class="row" style="margin-bottom:8px">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:14px">Map connections</button> · <a href="${live() ? 'https://www.semanticscholar.org/paper/' + encodeURIComponent(p.id) : 'https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(p.id) + '/'}" target="_blank" rel="noopener">Open paper page</a>${p.pdf && /^https?:\/\//.test(p.pdf) ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div>
-  <div class="why">${c.why}<div class="mini"><button data-act="more">Show more like this</button><button data-act="notint">Not interested in ${esc(short(p.topic, 28))}</button><span class="tap">Tap the card for details</span></div></div>`;
+  <div class="more">${(p.tags || []).length ? `<div class="row" style="margin-bottom:8px">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:14px">Map connections</button> · <a href="${esc(paperLink(p))}" target="_blank" rel="noopener">${p.doi ? "Publisher's page" : pubmedId(p) ? 'PubMed' : 'Paper page'}</a>${p.doi && pubmedId(p) ? ` · <a href="${esc(pubmedLink(p))}" target="_blank" rel="noopener">PubMed</a>` : ''}${p.pdf && /^https?:\/\//.test(p.pdf) ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div>
+  <div class="why">${c.why}<div class="mini"><button data-act="more">Show more like this</button><button data-act="notint">Not interested in ${esc(short(p.topic, 28))}</button><button data-details>Details</button><span class="tap">Tap the card to open the paper</span></div></div>`;
 }
 
 const deck = $('deck');
@@ -380,8 +459,13 @@ function render() {
   $('srcBadge').textContent = live() ? 'Live · Semantic Scholar' : `Demo library · ${P.length} papers`;
   $('srcBadge').className = 'src' + (live() ? ' live' : '');
   $('credit').textContent = live() ? 'Paper data and TLDR summaries: Semantic Scholar API.' : 'Demo paper data: PubMed.';
-  if (!S.started) return onboarding();
+  if (!S.started) { $('fProj').closest('.fbar').hidden = true; $('fPanel').hidden = true; return onboarding(); }
+  $('fProj').closest('.fbar').hidden = false;
   if (!cur) cur = pick();
+  if (!cur && (filtersOn() || S.proj) && (!live() || fruitless >= 3)) {
+    deck.innerHTML = `<div class="empty"><div><b>No papers match these filters${live() ? ' right now' : ''}.</b><br>Loosen a filter to see more.<br><button class="linkbtn" id="fClear2">Clear filters</button></div></div>`;
+    $('fClear2').onclick = clearFilters; panel(); return;
+  }
   if (!cur) {
     if (live() && (busy || !apiErr)) { deck.innerHTML = '<div class="empty"><div><div class="spin"></div>Finding papers…</div></div>'; if (!busy) refill(); }
     else if (live()) deck.innerHTML = `<div class="empty"><div><b>Couldn't reach the paper service.</b><br>${esc(apiErr)}<br><button class="linkbtn" id="retry">Try again</button></div></div>`;
@@ -390,10 +474,12 @@ function render() {
     panel(); return;
   }
   if (!cur.t0) cur.t0 = Date.now();
-  deck.innerHTML = `<div class="card under"></div><div class="card${cur.expanded ? ' open' : ''}" id="top">${cardHTML(cur)}</div>`;
+  deck.innerHTML = `<div class="card under"></div><div class="card${cur.details ? ' open' : ''}" id="top">${cardHTML(cur)}</div>`;
   drag($('top'));
   $('top').querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
   $('top').querySelectorAll('[data-mapit]').forEach(b => b.onclick = () => openMap(b.dataset.mapit));
+  $('top').querySelector('.plink').onclick = () => { if (cur) cur.expanded = true; };
+  $('top').querySelector('[data-details]').onclick = () => { if (!cur) return; cur.details = !cur.details; $('top').classList.toggle('open', cur.details); $('top').querySelector('[data-details]').textContent = cur.details ? 'Hide details' : 'Details'; };
   panel();
 }
 
@@ -406,6 +492,7 @@ function onboarding() {
   ${live() ? `<h4>Add your own</h4><div class="addt"><input id="own" placeholder="e.g. Müller glia reprogramming" maxlength="80"><button id="ownAdd">Add</button></div>` : ''}
   <p class="err" id="oerr"></p>
   <div class="go"><button class="pri" id="gGo">Start swiping</button><button id="gBlank">Start blank</button></div>
+  <p>Already keep a reference library? <button class="linkbtn" id="gImp" style="font-size:15px">Import it</button> and the feed starts from your own papers.</p>
   <div class="conn" id="conn">${live() ? `Live: searching 200M+ papers on Semantic Scholar. <button class="linkbtn" id="disc">Use demo library instead</button>` : `Using the ${P.length}-paper demo library. <button class="linkbtn" id="showConn">Connect live data</button>`}</div></div>`;
   const wire = () => deck.querySelectorAll('.picks button').forEach(b => b.onclick = () => { const t = b.dataset.t; sel.has(t) ? sel.delete(t) : sel.add(t); b.setAttribute('aria-pressed', sel.has(t)); $('oerr').textContent = ''; });
   wire();
@@ -416,6 +503,7 @@ function onboarding() {
   $('gGo').onclick = () => { if (!sel.size) { $('oerr').textContent = 'Pick at least one topic, or use Start blank.'; return; } start([...sel]); };
   $('gBlank').onclick = () => start([]);
   if ($('showConn')) $('showConn').onclick = connectForm;
+  $('gImp').onclick = openImport;
   if ($('disc')) $('disc').onclick = () => { try { localStorage.removeItem('tsi-api'); } catch (e) {} API = ''; S = fresh('demo'); persist(); render(); };
   panel();
 }
@@ -472,7 +560,7 @@ function act(kind) {
   learn(cur, kind, y, sw, cw, dwell);
   S.seen.push(p.id); S.recent = [p.id, ...S.recent].slice(0, 3);
   if (kind === 'pass' || kind === 'notint') S.passed.unshift(p.id);
-  else if (kind !== 'more') { S.saved.unshift(p.id); if (kind === 'read') S.read.unshift(p.id); if (live()) S.keep[p.id] = { ...p, v: round(p.v) }; }
+  else if (kind !== 'more') { tagProj(p); S.saved.unshift(p.id); if (kind === 'read') S.read.unshift(p.id); if (live()) S.keep[p.id] = { ...p, v: round(p.v) }; }
   const el = $('top');
   if (el) { el.style.transform = kind === 'save' || kind === 'more' ? 'translateX(130%) rotate(14deg)' : kind === 'read' ? 'translateY(-120%)' : 'translateX(-130%) rotate(-14deg)'; el.style.opacity = 0; }
   cur = null; persist();
@@ -494,13 +582,15 @@ function learn(c, kind, y, sw, cw, dwell) {
   update(p, cw);
 }
 
+// a save while a project is picked files the paper under it and nudges the project toward it
+function tagProj(p) { const pj = activeProj(); if (!pj) return; S.ptag[p.id] = pj.id; if (pj.v && p.v && pj.v.length === p.v.length) pj.v = round(norm(pj.v.map((x, i) => x + 0.12 * (p.v[i] - x)))); }
 // save a paper found through search or the map: it joins your library and teaches the feed
 function saveExternal(p, src) {
   if (S.saved.includes(p.id)) return;
   hist.push(JSON.stringify(S));
   const c = { p, src };
   learn(c, 'save', 1, 1, 1, 5);
-  S.saved.unshift(p.id); if (!S.seen.includes(p.id)) S.seen.push(p.id);
+  tagProj(p); S.saved.unshift(p.id); if (!S.seen.includes(p.id)) S.seen.push(p.id);
   if (live()) S.keep[p.id] = { ...p, v: round(p.v) };
   persist(); panel();
 }
@@ -517,12 +607,13 @@ function drag(el) {
   el.onpointerup = el.onpointercancel = () => {
     if (!on) return; on = false; el.classList.remove('drag');
     if (dy < -110 && Math.abs(dx) < 110) act('read'); else if (dx > 110) act('save'); else if (dx < -110) act('pass');
-    else { el.style.transform = ''; st.forEach(s => s.style.opacity = 0); if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && cur) { cur.expanded = !cur.expanded; el.classList.toggle('open', cur.expanded); } }
+    else { el.style.transform = ''; st.forEach(s => s.style.opacity = 0); if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && cur) { cur.expanded = true; window.open(paperLink(cur.p), '_blank', 'noopener'); } }
     dx = dy = 0;
   };
 }
 
 function panel() {
+  syncUI();
   const seen = S.seen.length, sv = S.saved.length;
   $('nSeen').textContent = seen; $('nSaved').textContent = sv;
   $('nRate').textContent = seen ? Math.round(100 * sv / seen) + '%' : '–';
@@ -544,12 +635,12 @@ function panel() {
   const ids = S.saved.filter(id => DB[id]).slice(0, 5);
   $('lib').innerHTML = ids.length ? ids.map(id => {
     const p = DB[id];
-    const main = p.pmid && !live() ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid || p.id)}/` : live() ? `https://www.semanticscholar.org/paper/${encodeURIComponent(p.id)}` : `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.id)}/`;
+    const main = paperLink(p);
     const extra = [];
     if (p.pmc) extra.push(`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(p.pmc)}/" target="_blank" rel="noopener">free full text</a>`);
     if (p.pdf && /^https?:\/\//.test(p.pdf)) extra.push(`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">free PDF</a>`);
     if (live() && p.pmid) extra.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid)}/" target="_blank" rel="noopener">PubMed</a>`);
-    return `<li>${S.read.includes(id) ? '<span class="r">READ NOW</span>' : ''}<a class="t" href="${main}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="meta">${esc(p.journal || '')} · ${esc(p.year || '')}${extra.length ? ' · ' + extra.join(' · ') : ''} · <button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:13px">map</button></span></li>`;
+    return `<li>${S.read.includes(id) ? '<span class="r">READ NOW</span>' : ''}<a class="t" href="${esc(main)}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="meta">${esc(p.journal || '')} · ${esc(p.year || '')}${extra.length ? ' · ' + extra.join(' · ') : ''} · <button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:13px">map</button></span></li>`;
   }).join('') : '<li class="meta">Nothing saved yet.</li>';
   $('lib').querySelectorAll('[data-mapit]').forEach(b => b.onclick = () => openMap(b.dataset.mapit));
 }
@@ -570,15 +661,23 @@ addEventListener('hashchange', route);
 // ---------------- search ----------------
 let results = [], lastQ = '';
 const tok = s => String(s || '').toLowerCase().match(/[a-z0-9]+/g) || [];
-function localSearch(q) {
+const STOP = new Set('a an and are as at be by for from has have how in into is it its of on or that the their these this to was were which with we our using use study studies role effect effects between within via'.split(' '));
+let DF = null;
+function lexScores(q) {
   // demo library: weighted term matching, like PubMed's classic relevance sort (title hits count most)
-  const qt = [...new Set(tok(q))].filter(t => t.length > 1);
-  const df = {}; P.forEach(p => new Set(tok(p.title + ' ' + (p.tags || []).join(' ') + ' ' + p.topic)).forEach(t => df[t] = (df[t] || 0) + 1));
+  if (!DF) { DF = {}; P.forEach(p => new Set(tok(p.title + ' ' + (p.tags || []).join(' ') + ' ' + p.topic)).forEach(t => DF[t] = (DF[t] || 0) + 1)); }
+  const qt = [...new Set(tok(q))].filter(t => t.length > 1 && !STOP.has(t));
   return P.map(p => {
     const ti = tok(p.title), ot = tok((p.tags || []).join(' ') + ' ' + p.topic);
-    let sc = 0; qt.forEach(t => { const idf = Math.log(1 + P.length / (1 + (df[t] || 0))); if (ti.includes(t)) sc += 3 * idf; if (ot.includes(t)) sc += 1.5 * idf; });
+    let sc = 0; qt.forEach(t => { const idf = Math.log(1 + P.length / (1 + (DF[t] || 0))); if (ti.includes(t)) sc += 3 * idf; if (ot.includes(t)) sc += 1.5 * idf; });
     return { p, sc };
-  }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).filter((x, i, arr) => x.sc >= 0.45 * arr[0].sc).slice(0, 40).map(x => x.p);
+  }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc);
+}
+function localSearch(q) { return lexScores(q).filter((x, i, arr) => x.sc >= 0.45 * arr[0].sc).slice(0, 40).map(x => x.p); }
+// a vector for any text in the demo library: the score-weighted average of the papers it matches best
+function textVec(text) {
+  const r = lexScores(text).slice(0, 8); if (!r.length) return null;
+  return round(norm(r.reduce((acc, x) => acc.map((a, i) => a + x.sc * x.p.v[i]), Array(r[0].p.v.length).fill(0))));
 }
 async function doSearch(q) {
   lastQ = q; $('sMsg').textContent = 'Searching…'; $('sRes').innerHTML = '';
@@ -595,15 +694,16 @@ function showResults() {
   let rows = results.filter(r => (!since || (r.p.year || 0) >= since) && (!free || r.p.pmc || r.p.pdf)).map(r => {
     const x = feats({ p: r.p, src: 'search' }), rec = Math.min(1, Math.max(0, ((r.p.year || 2010) - 2010) / 16)), ci = Math.min(1, Math.log10(1 + (r.p.cites || 0)) / 4);
     // two-stage ranking: the search engine's order, re-ranked by your model, recency and citations
-    return { ...r, x, best: 0.45 * r.rel + 0.35 * x.score + 0.1 * rec + 0.1 * ci };
+    const pj = activeProj(), ps = pj && pj.v.length === r.p.v.length ? (live() ? Math.max(0, (dot(pj.v, r.p.v) - 0.6) / 0.4) : Math.max(0, dot(pj.v, r.p.v))) : 0;
+    return { ...r, x, ps, best: pj ? 0.4 * r.rel + 0.2 * x.score + 0.3 * ps + 0.05 * rec + 0.05 * ci : 0.45 * r.rel + 0.35 * x.score + 0.1 * rec + 0.1 * ci };
   });
   const key = { best: r => -r.best, rel: r => -r.rel, new: r => -(r.p.year || 0), cites: r => -(r.p.cites || 0) }[sort];
   rows.sort((a, b) => key(a) - key(b));
-  $('sMsg').textContent = results.length ? `${rows.length} result${rows.length === 1 ? '' : 's'} for "${lastQ}"${live() ? ' from Semantic Scholar' : ' in the demo library'}.` : `No results for "${lastQ}".`;
+  $('sMsg').textContent = results.length ? `${rows.length} result${rows.length === 1 ? '' : 's'} for "${lastQ}"${live() ? ' from Semantic Scholar' : ' in the demo library'}${activeProj() && sort === 'best' ? `, ranked for your project "${activeProj().name}"` : ''}.` : `No results for "${lastQ}".`;
   $('sToFeed').hidden = !live() || !rows.length;
   $('sRes').innerHTML = rows.map(r => { const p = r.p, on = S.saved.includes(p.id);
-    const badges = [r.x.score > 0.6 ? '<span class="badge fit">Fits your interests</span>' : '', (p.cites || 0) > 200 ? '<span class="badge">Highly cited</span>' : '', (p.year || 0) >= 2025 ? '<span class="badge">New</span>' : '', p.pmc || p.pdf ? '<span class="badge">Free to read</span>' : ''].join('');
-    return `<li><div><div class="t">${esc(p.title)}</div><div class="meta">${esc(p.authors)} · ${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl">${esc(p.tldr)}</p>` : ''}<div style="margin-top:6px">${badges}</div></div>
+    const badges = [r.ps > 0.45 ? '<span class="badge fit">Fits your project</span>' : '', r.x.score > 0.6 ? '<span class="badge fit">Fits your interests</span>' : '', (p.cites || 0) > 200 ? '<span class="badge">Highly cited</span>' : '', (p.year || 0) >= 2025 ? '<span class="badge">New</span>' : '', p.pmc || p.pdf ? '<span class="badge">Free to read</span>' : ''].join('');
+    return `<li><div><a class="t" style="color:var(--ink);text-decoration:none" href="${esc(paperLink(p))}" target="_blank" rel="noopener">${esc(p.title)}</a><div class="meta">${esc(p.authors)} · ${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl">${esc(p.tldr)}</p>` : ''}<div style="margin-top:6px">${badges}</div></div>
     <div class="acts3"><button data-save="${esc(p.id)}" class="${on ? 'on' : ''}">${on ? 'Saved' : 'Save'}</button><button data-mapit="${esc(p.id)}">Map connections</button></div></li>`; }).join('');
 }
 $('sf').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (q.length < 2) { $('sMsg').textContent = 'Type at least two characters.'; return; } doSearch(q); };
@@ -624,17 +724,22 @@ function libItems() {
   let items = S.saved.map((id, i) => ({ p: DB[id], i })).filter(x => x.p);
   if (show === 'read') items = items.filter(x => S.read.includes(x.p.id));
   if (show === 'free') items = items.filter(x => x.p.pmc || x.p.pdf);
+  if (show === 'imp') items = items.filter(x => S.imp.includes(x.p.id));
+  if (show.startsWith('p:')) items = items.filter(x => S.ptag[x.p.id] === show.slice(2));
   if (q) { const qt = tok(q); items = items.filter(x => { const hay = tok([x.p.title, x.p.authors, x.p.journal, x.p.tldr, x.p.topic, (x.p.tags || []).join(' ')].join(' ')); return qt.every(t => hay.some(h => h.startsWith(t))); }); }
   const key = { saved: x => x.i, new: x => -(x.p.year || 0), cites: x => -(x.p.cites || 0), title: x => 0 }[sort];
   items.sort((a, b) => sort === 'title' ? a.p.title.localeCompare(b.p.title) : key(a) - key(b));
   return items;
 }
-function paperLink(p) { return live() || !/^\d+$/.test(p.id) ? `https://www.semanticscholar.org/paper/${encodeURIComponent(p.id)}` : `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.id)}/`; }
+const pubmedId = p => p.pmid || (!live() && /^\d+$/.test(p.id) ? p.id : '');
+const pubmedLink = p => pubmedId(p) ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pubmedId(p))}/` : '';
+// where a click on a paper goes: the publisher's page (via its DOI), else PubMed, else Semantic Scholar
+function paperLink(p) { if (p.doi) return `https://doi.org/${String(p.doi).split('/').map(encodeURIComponent).join('/')}`; if (pubmedId(p)) return pubmedLink(p); if (String(p.id).startsWith('imp:')) return `https://www.semanticscholar.org/search?q=${encodeURIComponent(p.title)}`; return live() || !/^\d+$/.test(p.id) ? `https://www.semanticscholar.org/paper/${encodeURIComponent(p.id)}` : `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.id)}/`; }
 function renderLibrary() {
   const items = libItems(), total = S.saved.filter(id => DB[id]).length;
   $('lMsg').textContent = total ? `${items.length} of ${total} saved paper${total === 1 ? '' : 's'}${$('lq').value.trim() ? ` match "${$('lq').value.trim()}"` : ''}.` : 'Nothing saved yet. Save papers from the feed, search or connections map and they appear here.';
-  $('lRes').innerHTML = items.map(({ p }) => `<li><div><a class="t" style="color:var(--ink);text-decoration:none" href="${paperLink(p)}" target="_blank" rel="noopener">${esc(p.title)}</a><div class="meta">${esc(p.authors)} · ${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl">${esc(p.tldr)}</p>` : ''}
-    <div style="margin-top:6px">${S.read.includes(p.id) ? '<span class="badge" style="color:var(--read)">Read now</span>' : ''}<span class="badge">${esc(short(p.topic || '', 40))}</span>${p.pmc ? `<a class="badge" style="color:var(--ok);text-decoration:none" href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(p.pmc)}/" target="_blank" rel="noopener">Free full text</a>` : ''}${p.pdf && /^https?:\/\//.test(p.pdf) ? `<a class="badge" style="color:var(--ok);text-decoration:none" href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div></div>
+  $('lRes').innerHTML = items.map(({ p }) => `<li><div><a class="t" style="color:var(--ink);text-decoration:none" href="${esc(paperLink(p))}" target="_blank" rel="noopener">${esc(p.title)}</a><div class="meta">${esc(p.authors)} · ${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>${p.tldr ? `<p class="tl">${esc(p.tldr)}</p>` : ''}
+    <div style="margin-top:6px">${S.read.includes(p.id) ? '<span class="badge" style="color:var(--read)">Read now</span>' : ''}${S.ptag[p.id] && S.projects.find(x => x.id === S.ptag[p.id]) ? `<span class="badge fit">${esc(S.projects.find(x => x.id === S.ptag[p.id]).name)}</span>` : ''}${S.imp.includes(p.id) ? '<span class="badge">Imported</span>' : ''}<span class="badge">${esc(short(p.topic || '', 40))}</span>${p.pmc ? `<a class="badge" style="color:var(--ok);text-decoration:none" href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(p.pmc)}/" target="_blank" rel="noopener">Free full text</a>` : ''}${p.pdf && /^https?:\/\//.test(p.pdf) ? `<a class="badge" style="color:var(--ok);text-decoration:none" href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div></div>
     <div class="acts3"><button data-mapit="${esc(p.id)}">Map connections</button><button data-rm="${esc(p.id)}">Remove</button></div></li>`).join('');
 }
 $('lq').oninput = renderLibrary; $('lSort').onchange = renderLibrary; $('lShow').onchange = renderLibrary;
@@ -774,13 +879,193 @@ $('mPapers').onclick = () => { mapMode = 'papers'; drawMap(); };
 $('mTopics').onclick = () => { mapMode = 'topics'; drawMap(); };
 new ResizeObserver(() => { if (view === 'map' && mapData) { mapData.pos = null; mapData = null; drawMap(); } }).observe($('fig'));
 
+
+// ---------------- feed filters ----------------
+function topicChoices() {
+  if (!live()) return TOPICS;
+  const n = {}; pool.forEach(x => { const t = DB[x.id] && DB[x.id].topic; if (t) n[t] = (n[t] || 0) + 1; });
+  S.topics.forEach(t => n[t] = (n[t] || 0) + 100);
+  return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([t]) => t);
+}
+function syncUI() {
+  const F = S.f, n = filtersOn();
+  $('fCount').innerHTML = n ? `<b>${n}</b>` : '';
+  $('fSince').value = String(F.since); $('fCites').value = String(F.cites); $('fType').value = F.type; $('fFree').checked = !!F.free;
+  $('fCitesL').hidden = !live(); $('fTypeL').hidden = live();
+  const tc = [...new Set(topicChoices().concat(F.topics))];
+  const html = tc.map(t => `<button type="button" aria-pressed="${F.topics.includes(t)}" data-ft="${esc(t)}">${esc(t)}</button>`).join('') || '<span class="sub" style="font-size:13px;color:var(--mute)">Topics appear as papers load.</span>';
+  if ($('fTopics').dataset.h !== html) { $('fTopics').innerHTML = html; $('fTopics').dataset.h = html; }
+  const opts = `<option value="">All my interests</option>` + S.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('fProj').innerHTML = opts + '<option value="__new">＋ New project…</option>' + (S.projects.length ? '<option value="__manage">Manage projects…</option>' : '');
+  $('sProj').innerHTML = opts; $('iProj').innerHTML = '<option value="">No project</option>' + S.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('fProj').value = S.proj; $('sProj').value = S.proj;
+  const ls = $('lShow'), keep = ls.value;
+  ls.innerHTML = '<option value="all">All saved</option><option value="read">"Read now" only</option><option value="free">Free to read</option>' + (S.imp.length ? '<option value="imp">Imported</option>' : '') + S.projects.map(p => `<option value="p:${esc(p.id)}">Project: ${esc(p.name)}</option>`).join('');
+  ls.value = [...ls.options].some(o => o.value === keep) ? keep : 'all';
+}
+function filtersChanged() { fruitless = 0; cur = null; persist(); render(); }
+function clearFilters() { S.f = fresh().f; filtersChanged(); }
+$('fToggle').onclick = () => { const o = $('fToggle').getAttribute('aria-expanded') !== 'true'; $('fToggle').setAttribute('aria-expanded', o); $('fPanel').hidden = !o; };
+$('fSince').onchange = () => { S.f.since = +$('fSince').value; filtersChanged(); };
+$('fCites').onchange = () => { S.f.cites = +$('fCites').value; filtersChanged(); };
+$('fType').onchange = () => { S.f.type = $('fType').value; filtersChanged(); };
+$('fFree').onchange = () => { S.f.free = $('fFree').checked; filtersChanged(); };
+$('fClear').onclick = clearFilters;
+$('fTopics').onclick = e => { const b = e.target.closest('[data-ft]'); if (!b) return; const t = b.dataset.ft, i = S.f.topics.indexOf(t); i < 0 ? S.f.topics.push(t) : S.f.topics.splice(i, 1); filtersChanged(); };
+
+// ---------------- projects ----------------
+let editing = null;
+function setProj(id) { S.proj = id; fruitless = 0; cur = null; persist(); if (view === 'search' && results.length) showResults(); render(); }
+$('fProj').onchange = () => { const v = $('fProj').value; if (v === '__new' || v === '__manage') { $('fProj').value = S.proj; openProjects(v === '__new'); return; } setProj(v); };
+$('sProj').onchange = () => setProj($('sProj').value);
+$('lProj').onclick = () => openProjects(false);
+function projList() {
+  $('projList').innerHTML = S.projects.length ? S.projects.map(p => { const n = S.saved.filter(id => S.ptag[id] === p.id).length;
+    return `<li><b>${esc(p.name)}</b><p>${esc(short(p.desc || p.kw.join(', ') || 'No description', 140))}</p><p>${n} saved paper${n === 1 ? '' : 's'}${S.proj === p.id ? ' · focused now' : ''}</p><div class="acts3"><button data-pe="${esc(p.id)}">Edit</button><button data-pd="${esc(p.id)}">Delete</button></div></li>`; }).join('')
+    : '<li style="display:block"><p>No projects yet. Describe your first one below.</p></li>';
+}
+function fillForm(p) { editing = p ? p.id : null; $('pfHead').textContent = p ? `Edit "${p.name}"` : 'New project'; $('pName').value = p ? p.name : ''; $('pDesc').value = p ? p.desc : ''; $('pKw').value = p ? p.kw.join(', ') : ''; $('pErr').textContent = ''; $('pNew').hidden = !p; }
+function openProjects(fresh_) { projList(); fillForm(null); $('projDlg').showModal(); if (fresh_ || !S.projects.length) $('pName').focus(); }
+$('projList').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pe) { fillForm(S.projects.find(x => x.id === b.dataset.pe)); $('pName').focus(); }
+  if (b.dataset.pd) { const p = S.projects.find(x => x.id === b.dataset.pd); if (!p || !confirm(`Delete the project "${p.name}"? Saved papers stay in your library.`)) return;
+    S.projects = S.projects.filter(x => x.id !== p.id); for (const id in S.ptag) if (S.ptag[id] === p.id) delete S.ptag[id]; if (S.proj === p.id) S.proj = ''; persist(); projList(); fillForm(null); cur = null; render(); } };
+$('pNew').onclick = () => { fillForm(null); $('pName').focus(); };
+$('pClose').onclick = () => $('projDlg').close();
+$('pSave').onclick = async () => {
+  const name = $('pName').value.trim(), desc = $('pDesc').value.trim(), kw = [...new Set($('pKw').value.split(/[,;\n]/).map(x => x.trim()).filter(Boolean))].slice(0, 8);
+  if (!name) { $('pErr').textContent = 'Give the project a name.'; $('pName').focus(); return; }
+  if (desc.length < 20 && !kw.length) { $('pErr').textContent = 'Add a sentence of description or a few key terms, so the feed knows what to look for.'; $('pDesc').focus(); return; }
+  if (S.projects.some(x => x.name.toLowerCase() === name.toLowerCase() && x.id !== editing)) { $('pErr').textContent = 'You already have a project with that name.'; return; }
+  $('pErr').textContent = 'Finding papers that fit…'; $('pSave').disabled = true;
+  let v = null;
+  try {
+    if (!live()) v = textVec([name, desc, kw.join(' '), kw.join(' ')].join(' '));
+    else {
+      const vs = [];
+      for (const t of (kw.length ? kw : [name]).slice(0, 3)) { const r = await api(`/search?q=${encodeURIComponent(t)}&limit=10`); (r.papers || []).forEach(p => vs.push(norm(p.v))); addPapers(r.papers, 'project', null, name); }
+      if (vs.length) v = round(mean(vs));
+    }
+  } catch (e) { $('pErr').textContent = "Couldn't reach the paper service: " + e.message; $('pSave').disabled = false; return; }
+  $('pSave').disabled = false;
+  if (!v) { $('pErr').textContent = live() ? 'No papers matched those terms. Try broader key terms.' : 'None of those words appear in the demo library. Try other key terms, or connect live data.'; return; }
+  if (editing) { const p = S.projects.find(x => x.id === editing); Object.assign(p, { name, desc, kw, v }); }
+  else { const id = 'p' + Date.now().toString(36); S.projects.push({ id, name, desc, kw, v, n: 0 }); S.proj = id; if (!S.started) { S.started = true; S.topics = []; } }
+  persist(); fruitless = 0; cur = null; projList(); fillForm(null); $('pErr').textContent = 'Saved. The feed is now focused on this project.'; render();
+};
+
+// ---------------- import your own library ----------------
+function openImport() { syncUI(); $('iMsg').textContent = ''; $('iProj').value = S.proj; $('impDlg').showModal(); }
+$('lImp').onclick = openImport; $('iClose').onclick = () => $('impDlg').close();
+const normT = t => tok(t).filter(x => !STOP.has(x)).join(' ');
+const cleanDoi = d => String(d || '').trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').replace(/[.,;]+$/, '').toLowerCase();
+function parseRefs(text) {
+  const out = [], t = String(text || '');
+  const unb = x => String(x || '').replace(/[{}]/g, '').replace(/\\[a-z]+\s*/gi, '').replace(/\s+/g, ' ').trim();
+  if (/@\w+\s*[{(]/.test(t)) { // BibTeX
+    t.split(/@(?=\w+\s*[{(])/).slice(1).forEach(e => { const r = {}; const re = /(\w+)\s*=\s*(?:\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}|"([^"]*)"|(\d+))/g; let m;
+      while ((m = re.exec(e))) r[m[1].toLowerCase()] = unb(m[2] ?? m[3] ?? m[4]);
+      out.push({ title: r.title, doi: cleanDoi(r.doi), pmid: (r.pmid || '').replace(/\D/g, ''), year: +r.year || null, authors: r.author, journal: r.journal || r.booktitle }); });
+  } else if (/^(TY|PMID)\s{0,2}-/m.test(t)) { // RIS or PubMed (MEDLINE / .nbib)
+    let r = null; const push = () => { if (r) out.push(r); r = null; };
+    t.split(/\r?\n/).forEach(line => { const m = line.match(/^([A-Z][A-Z0-9]{1,3})\s*-\s?(.*)$/); if (!m) { if (r && r._last && /^\s{2,}\S/.test(line)) r[r._last] += ' ' + line.trim(); return; }
+      const [, k, v] = m;
+      if (k === 'TY' || (k === 'PMID' && (!r || r.pmid))) { push(); r = { authors: '' }; }
+      if (!r) r = { authors: '' };
+      if (k === 'ER') return push();
+      if (k === 'PMID') r.pmid = v.replace(/\D/g, '');
+      else if (k === 'TI' || k === 'T1') { r.title = v; r._last = 'title'; }
+      else if (k === 'DO') r.doi = cleanDoi(v);
+      else if (k === 'AID' && /\[doi\]/.test(v)) r.doi = cleanDoi(v.replace(/\s*\[doi\]/, ''));
+      else if ((k === 'AN' || k === 'C2') && /^\d{5,9}$/.test(v.trim()) && !r.pmid) r.pmid = v.trim();
+      else if (['PY', 'Y1', 'DA', 'DP'].includes(k)) r.year = r.year || +(v.match(/\d{4}/) || [])[0] || null;
+      else if (['AU', 'A1', 'FAU'].includes(k) && !r.authors) r.authors = v;
+      else if (['JO', 'JF', 'T2', 'JT', 'TA'].includes(k) && !r.journal) r.journal = v;
+      if (!['TI', 'T1'].includes(k)) r._last = null; });
+    push();
+  } else if (/^[^\n]*\b(title|doi)\b[^\n]*,/i.test(t)) { // CSV with a header row (Zotero, Mendeley, Excel)
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < t.length; i++) { const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true; else if (ch === ',') { row.push(cell); cell = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; } else cell += ch; }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const h = rows.shift().map(x => x.trim().toLowerCase().replace(/^\ufeff/, ''));
+    const col = (...names) => h.findIndex(x => names.includes(x));
+    const ci = { title: col('title', 'article title', 'document title'), doi: col('doi'), pmid: col('pmid', 'pubmed id', 'pubmed'), year: col('year', 'publication year', 'date'), au: col('author', 'authors'), jo: col('publication title', 'journal', 'source title', 'source') };
+    const ex = col('extra');
+    rows.forEach(c => { if (!c.some(x => x.trim())) return; const g = i => i >= 0 ? (c[i] || '').trim() : '';
+      out.push({ title: g(ci.title), doi: cleanDoi(g(ci.doi)), pmid: (g(ci.pmid) || (g(ex).match(/PMID:\s*(\d+)/i) || [])[1] || '').replace(/\D/g, ''), year: +(g(ci.year).match(/\d{4}/) || [])[0] || null, authors: g(ci.au), journal: g(ci.jo) }); });
+  } else { // a plain list of DOIs and PubMed IDs
+    (t.match(/10\.\d{4,9}\/[^\s"<>,;]+/g) || []).forEach(d => out.push({ doi: cleanDoi(d) }));
+    t.split(/\r?\n/).forEach(line => { const m = line.match(/^\s*(?:PMID:?\s*)?(\d{5,9})\s*$/i) || line.match(/PMID:?\s*(\d{5,9})/i); if (m) out.push({ pmid: m[1] }); });
+  }
+  const seen = new Set();
+  return out.map(r => ({ ...r, title: unb(r.title || ''), doi: r.doi || '', pmid: r.pmid || '' })).filter(r => r.title || r.doi || r.pmid).filter(r => { const k = r.doi || (r.pmid && 'pm' + r.pmid) || normT(r.title); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 500);
+}
+const jac = (a, b) => { const A = new Set(a.split(' ')), B = new Set(b.split(' ')); let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.max(1, A.size + B.size - n); };
+async function matchRefs(refs, say) {
+  const found = [], missing = [];
+  if (!live()) {
+    const byDoi = {}, byT = {}; P.forEach(p => { if (p.doi) byDoi[p.doi.toLowerCase()] = p; byT[normT(p.title)] = p; });
+    refs.forEach(r => {
+      let p = (r.doi && byDoi[r.doi]) || (r.pmid && DB[r.pmid]) || (r.title && byT[normT(r.title)]);
+      if (!p && r.title) { const best = lexScores(r.title)[0]; if (best && jac(normT(best.p.title), normT(r.title)) >= 0.6) p = best.p; }
+      if (!p && r.title) { const v = textVec(r.title + ' ' + (r.journal || '')); if (v) p = { id: 'imp:' + (r.doi || r.pmid || normT(r.title).slice(0, 60)), title: r.title, doi: r.doi || null, pmid: r.pmid || null, year: r.year, authors: r.authors || '', journal: r.journal || '', topic: 'Imported', tags: [], v }; }
+      p ? found.push(p) : missing.push(r);
+    });
+    return { found, missing };
+  }
+  // live: look papers up by DOI / PubMed ID in batches; fall back to title search
+  const idOf = r => r.doi ? 'DOI:' + r.doi : r.pmid ? 'PMID:' + r.pmid : null;
+  const withId = refs.filter(idOf), noId = refs.filter(r => !idOf(r));
+  let batchOk = true;
+  for (let i = 0; i < withId.length && batchOk; i += 100) {
+    const chunk = withId.slice(i, i + 100); say(`Looking up ${Math.min(i + 100, withId.length)} of ${withId.length} by DOI / PubMed ID…`);
+    try { const r = await api('/papers', { ids: chunk.map(idOf) }); const got = r.papers || [];
+      chunk.forEach(ref => { const p = got.find(g => (ref.doi && (g.doi || '').toLowerCase() === ref.doi) || (ref.pmid && g.pmid === ref.pmid)); p ? found.push(p) : (ref.title ? noId.push(ref) : missing.push(ref)); });
+    } catch (e) { if (/not found|404/i.test(e.message)) { batchOk = false; withId.slice(i).forEach(ref => ref.title ? noId.push(ref) : (S.seeds.includes(idOf(ref)) || S.seeds.push(idOf(ref)), missing.push({ ...ref, seed: true }))); } else throw e; }
+  }
+  const capped = noId.slice(0, 40); noId.slice(40).forEach(r => missing.push(r));
+  for (let i = 0; i < capped.length; i++) { const ref = capped[i]; say(`Matching by title: ${i + 1} of ${capped.length}…`);
+    try { const r = await api(`/search?q=${encodeURIComponent(ref.title.slice(0, 200))}&limit=3`); const p = (r.papers || []).find(g => jac(normT(g.title), normT(ref.title)) >= 0.6); p ? found.push(p) : missing.push(ref); } catch (e) { missing.push(ref); }
+  }
+  return { found, missing };
+}
+$('iFile').onchange = async () => { const f = $('iFile').files[0]; if (!f) return; if (f.size > 8e6) { $('iMsg').textContent = 'That file is over 8 MB. Export a smaller collection.'; $('iFile').value = ''; return; } $('iText').value = await f.text(); $('iMsg').textContent = `Loaded ${f.name}. Press Import.`; };
+$('iGo').onclick = async () => {
+  const refs = parseRefs($('iText').value);
+  if (!refs.length) { $('iMsg').textContent = "Couldn't find any references. Use a BibTeX, RIS, PubMed or CSV export, or paste DOIs / PubMed IDs, one per line."; return; }
+  $('iGo').disabled = true; const say = m => $('iMsg').textContent = m; say(`Found ${refs.length} reference${refs.length === 1 ? '' : 's'}. Matching…`);
+  let res; try { res = await matchRefs(refs, say); } catch (e) { $('iGo').disabled = false; say("Couldn't reach the paper service: " + e.message); return; }
+  hist.push(JSON.stringify(S));
+  const pj = S.projects.find(x => x.id === $('iProj').value), vs = []; let added = 0;
+  res.found.forEach(p0 => {
+    const p = DB[p0.id] && DB[p0.id].v ? DB[p0.id] : Object.assign({ topic: pj ? pj.name : (p0.fields && p0.fields[0]) || 'Imported', tags: p0.fields || [] }, p0, { v: round(norm(p0.v)) });
+    DB[p.id] = p; if (live() || String(p.id).startsWith('imp:')) S.keep[p.id] = { ...p, v: round(p.v) };
+    if (pj) S.ptag[p.id] = pj.id;
+    if (!S.imp.includes(p.id)) S.imp.push(p.id);
+    if (S.saved.includes(p.id)) return;
+    S.saved.push(p.id); if (!S.seen.includes(p.id)) S.seen.push(p.id); added++;
+    // imported papers shape your interest clusters and author affinities, but don't count as swipes
+    update(p, 0.6); authorsOf(p).forEach(a => S.auth[a] = (S.auth[a] || 0) + 0.5); if (pj && pj.v.length === p.v.length) vs.push(p.v);
+  });
+  if (pj && vs.length) pj.v = round(norm(pj.v.map((x, i) => x + 0.5 * (mean(vs)[i] - x))));
+  if (!S.started && (added || S.seeds.length)) { S.started = true; S.topics = []; }
+  fruitless = 0; cur = null; persist(); $('iGo').disabled = false;
+  const seeds = res.missing.filter(r => r.seed).length, miss = res.missing.filter(r => !r.seed);
+  $('iMsg').innerHTML = `<b>Added ${added} paper${added === 1 ? '' : 's'} to your library${pj ? ` under "${esc(pj.name)}"` : ''}.</b>` + (res.found.length - added ? ` ${res.found.length - added} were already there.` : '')
+    + (seeds ? ` ${seeds} more will steer your recommendations.` : '')
+    + (miss.length ? ` Couldn't find ${miss.length}:<ul>${miss.slice(0, 30).map(r => `<li>${esc(short(r.title || r.doi || 'PMID ' + r.pmid, 90))}</li>`).join('')}</ul>` : '');
+  if (view === 'library') renderLibrary(); render();
+};
+
 $('bSave').onclick = () => act('save');
 $('bPass').onclick = () => act('pass');
 $('bRead').onclick = () => act('read');
 $('bUndo').onclick = () => { if (!hist.length) return; S = JSON.parse(hist.pop()); cur = null; persist(); render(); };
 $('bReset').onclick = () => { S = fresh(API ? 'live' : 'demo'); hist = []; cur = null; pool = []; persist(); render(); };
 document.addEventListener('keydown', e => {
-  if (!S.started || view !== 'feed' || e.target.closest('input,textarea,select')) return;
+  if (!S.started || view !== 'feed' || e.target.closest('input,textarea,select') || document.querySelector('dialog[open]')) return;
   if (e.key === 'ArrowRight') act('save'); else if (e.key === 'ArrowLeft') act('pass'); else if (e.key === 'ArrowUp') { e.preventDefault(); act('read'); }
 });
 route();
