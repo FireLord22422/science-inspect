@@ -70,7 +70,7 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp
 :root[data-palette=sunrise] #top .why{border-color:rgba(255,255,255,.24)}:root[data-palette=sunrise] #top a,:root[data-palette=sunrise] #top .linkbtn{color:#fff}
 :root[data-palette=sunrise] .card.under{background:light-dark(#ffe3d1,#2b1a12);border-color:transparent}
 @media(max-width:640px){header{padding-top:14px}header h1{font-size:26px}.hright{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.hright .src{display:none}.theme label{font-size:0}.theme label select{font-size:13px}
-.deck{height:min(420px,calc(100svh - 442px));min-height:300px}.fbar{margin-bottom:8px}.fbar select{max-width:170px}.acts{margin-top:12px}.card{padding:18px}.card h2{font-size:21px;-webkit-line-clamp:4}.tap{display:none}.stories{margin-bottom:0}}
+.deck{height:min(420px,calc(100svh - 442px));min-height:300px}.card h2{flex:none}.card .tagrow{display:none}.mini{gap:4px 12px;margin-top:4px}.mini button{min-height:30px;padding:4px 0}main .fbar{margin-bottom:8px;flex-wrap:nowrap}main .fbar label{font-size:0;gap:0;min-width:0;flex:1 1 auto}main .fbar select{max-width:100%;width:100%}main .fbar #tOpen{font-size:0;gap:0;padding:0 12px}.acts{margin-top:12px}.card{padding:18px}.card h2{font-size:21px;-webkit-line-clamp:4}.tap{display:none}.stories{margin-bottom:0}}
 .fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
 .fbar label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);min-width:0}
 .fbar select{min-height:40px;max-width:230px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 12px}
@@ -127,7 +127,8 @@ dialog.dlg::backdrop{background:rgb(0 0 0 / .45)}
   <div class="stories" data-stories aria-label="Labs and updates"></div>
   <div class="fbar">
     <label>Project <select id="fProj" aria-label="Focus the feed on a project"></select></label>
-    <button type="button" class="fbtn" id="fToggle" aria-expanded="false" aria-controls="fPanel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span id="fCount"></span></button>
+    <span style="display:flex;gap:8px"><button type="button" class="fbtn" id="tOpen" aria-label="Topics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Topics</button>
+    <button type="button" class="fbtn" id="fToggle" aria-expanded="false" aria-controls="fPanel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span id="fCount"></span></button></span>
   </div>
   <div class="fpanel" id="fPanel" hidden>
     <label>Published <select id="fSince"><option value="0">Any time</option><option value="2025">Since 2025</option><option value="2023">Last 3 years</option><option value="2021">Last 5 years</option><option value="2016">Last 10 years</option></select></label>
@@ -204,7 +205,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 </style>
 <aside aria-label="What the engine has learned">
   <div class="stats"><div><b id="nSeen">0</b><span>seen</span></div><div><b id="nSaved">0</b><span>saved</span></div><div><b id="nRate">–</b><span>save rate</span></div></div>
-  <div class="blk"><h3>Your research profile</h3><p class="sub">Separate interest clusters, so one topic doesn't wash out another. Bars show how strongly each one pulls the feed.</p><div id="clusters"></div></div>
+  <div class="blk"><h3>Your research profile</h3><p class="sub">Separate interest clusters, so one topic doesn't wash out another. Bars show how strongly each one pulls the feed. <button class="linkbtn" id="tOpen2" style="font-size:14px;padding:0">Add or remove topics</button></p><div id="clusters"></div></div>
   <div class="blk lrn"><h3>What your feed has learned</h3><p class="sub">Learned from how you react to each card: how long you look, what you open, save or skip. Each bar is how much that signal now counts for you.</p><div id="learned"></div></div>
   <div class="blk"><h3>Recently saved</h3><p class="sub">Your five latest saves. <a href="#library">Open your library</a> to search, sort and export them.</p><ul class="lib" id="lib"></ul></div>
   <button class="reset" id="bReset">Start over</button>
@@ -246,6 +247,16 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
   <div class="imsg" id="iMsg" role="status"></div>
   <div class="btns"><button class="pri" id="iGo">Import</button><button id="iClose">Close</button></div>
   <p class="sub" style="margin-top:12px;font-size:13px">Your file is read in your browser. Only DOIs, PubMed IDs and titles are sent to Semantic Scholar to find the papers.</p>
+</dialog>
+<dialog class="dlg" id="topDlg" aria-labelledby="topTitle">
+  <h2 id="topTitle">Your topics</h2>
+  <p class="sub">Add or remove topics whenever your interests change. Each topic becomes an interest in your profile and pulls matching papers into the feed straight away.</p>
+  <h3>Following</h3><div class="picks" id="tMine"></div>
+  <h3>Add your own</h3>
+  <div class="addt" style="display:flex;gap:8px"><input id="tOwn" placeholder="e.g. Müller glia reprogramming" maxlength="80" aria-label="New topic" style="flex:1"><button class="fbtn" id="tAdd" style="min-height:44px">Add</button></div>
+  <p class="err" id="tErr" role="status"></p>
+  <h3>Suggestions</h3><div class="picks" id="tSugg"></div>
+  <div class="btns" style="margin-top:16px"><button class="pri" id="tDone">Done</button></div>
 </dialog>
 <dialog class="dlg" id="projDlg" aria-labelledby="projTitle">
   <h2 id="projTitle">Projects</h2>
@@ -362,7 +373,7 @@ function update(p, w) {
   const newLabel = live() ? short(p.topic || p.title, 34) : null;
   if (bi < 0 || (w > 0 && bs < (live() ? 0.82 : 0.35))) { if (w > 0) S.clusters.push({ c: round(p.v), s: w, label: newLabel }); }
   else { const k = S.clusters[bi]; k.c = round(norm(k.c.map((x, i) => x + lr * w * (p.v[i] - x)))); k.s = Math.max(0.05, k.s + w); }
-  if (S.clusters.length > 6) { S.clusters.sort((a, b) => b.s - a.s); S.clusters.length = 6; }
+  if (S.clusters.length > 8) { S.clusters.sort((a, b) => b.s - a.s); S.clusters.length = 8; }
 }
 
 const sig = z => 1 / (1 + Math.exp(-z));
@@ -449,9 +460,9 @@ function cardHTML(c) {
   <h2><a class="plink" href="${esc(paperLink(p))}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
   ${p.tldr ? `<p class="tldr"><small>TLDR</small>${esc(p.tldr)}</p>` : ''}
   <div class="meta">${esc(p.authors)}${p.nauth > 2 ? ` · ${p.nauth} authors` : ''}<br>${esc(p.journal || 'Preprint')} · ${esc(p.year || '')}${p.cites ? ` · ${p.cites.toLocaleString()} citations` : ''}</div>
-  ${!p.tldr && tags.length ? `<div class="row">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
+  ${!p.tldr && tags.length ? `<div class="row tagrow">${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
   <div class="more">${(p.tags || []).length ? `<div class="row" style="margin-bottom:8px">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}<button class="linkbtn" data-mapit="${esc(p.id)}" style="padding:0;font-size:14px">Map connections</button> · <a href="${esc(paperLink(p))}" target="_blank" rel="noopener">${p.doi ? "Publisher's page" : pubmedId(p) ? 'PubMed' : 'Paper page'}</a>${p.doi && pubmedId(p) ? ` · <a href="${esc(pubmedLink(p))}" target="_blank" rel="noopener">PubMed</a>` : ''}${p.pdf && /^https?:\/\//.test(p.pdf) ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">Free PDF</a>` : ''}</div>
-  <div class="why">${c.why}<div class="mini"><button data-act="more">Show more like this</button><button data-act="notint">Not interested in ${esc(short(p.topic, 28))}</button><button data-details>Details</button><span class="tap">Tap the card to open the paper</span></div></div>`;
+  <div class="why">${c.why}<div class="mini"><button data-act="more">Show more like this</button><button data-details>Details</button><button data-act="notint">Not interested in ${esc(short(p.topic, 28))}</button><span class="tap">Tap the card to open the paper</span></div></div>`;
 }
 
 const deck = $('deck');
@@ -669,7 +680,9 @@ function lexScores(q) {
   const qt = [...new Set(tok(q))].filter(t => t.length > 1 && !STOP.has(t));
   return P.map(p => {
     const ti = tok(p.title), ot = tok((p.tags || []).join(' ') + ' ' + p.topic);
-    let sc = 0; qt.forEach(t => { const idf = Math.log(1 + P.length / (1 + (DF[t] || 0))); if (ti.includes(t)) sc += 3 * idf; if (ot.includes(t)) sc += 1.5 * idf; });
+    // a word also matches its simple variants (synapse / synapses, astrocyte / astrocytic)
+    const hit = (ws, t) => ws.some(w => w === t || (t.length >= 4 && w.length >= 4 && Math.abs(w.length - t.length) <= 3 && (w.startsWith(t) || t.startsWith(w))));
+    let sc = 0; qt.forEach(t => { const idf = Math.log(1 + P.length / (1 + (DF[t] || 0))); if (hit(ti, t)) sc += 3 * idf; if (hit(ot, t)) sc += 1.5 * idf; });
     return { p, sc };
   }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc);
 }
@@ -1058,6 +1071,45 @@ $('iGo').onclick = async () => {
     + (miss.length ? ` Couldn't find ${miss.length}:<ul>${miss.slice(0, 30).map(r => `<li>${esc(short(r.title || r.doi || 'PMID ' + r.pmid, 90))}</li>`).join('')}</ul>` : '');
   if (view === 'library') renderLibrary(); render();
 };
+
+
+// ---------------- topics: add or remove at any time ----------------
+function topicDlg() {
+  $('tMine').innerHTML = S.topics.length ? S.topics.map(t => `<button type="button" aria-pressed="true" data-trm="${esc(t)}" aria-label="Remove ${esc(t)}">${esc(t)} ✕</button>`).join('') : '<span style="color:var(--mute);font-size:14px">No topics yet. Add some below.</span>';
+  const sugg = (live() ? BROAD.concat(NICHE) : TOPICS).filter(t => !S.topics.includes(t));
+  $('tSugg').innerHTML = sugg.map(t => `<button type="button" aria-pressed="false" data-tadd="${esc(t)}">＋ ${esc(t)}</button>`).join('') || '<span style="color:var(--mute);font-size:14px">You follow every suggested topic.</span>';
+}
+function openTopics() { $('tErr').textContent = ''; topicDlg(); $('topDlg').showModal(); }
+async function addTopic(t) {
+  t = t.trim().replace(/\s+/g, ' ');
+  if (!t) { $('tErr').textContent = 'Type a topic first.'; return; }
+  if (S.topics.some(x => x.toLowerCase() === t.toLowerCase())) { $('tErr').textContent = `You already follow "${t}".`; return; }
+  $('tErr').textContent = `Adding "${t}"…`;
+  let v = null;
+  try {
+    if (!live()) { const ps = P.filter(p => p.topic === t); v = ps.length ? mean(ps.map(p => p.v)) : textVec(t); }
+    else { const r = await api(`/search?q=${encodeURIComponent(t)}&limit=20`); S.offsets[t] = 20; addPapers(r.papers, 'search', null, t); if (r.papers && r.papers.length) v = round(mean(r.papers.map(p => norm(p.v)))); }
+  } catch (e) { $('tErr').textContent = "Couldn't reach the paper service: " + e.message; return; }
+  if (!v) { $('tErr').textContent = live() ? `No papers found for "${t}". Try a broader term.` : `"${t}" doesn't appear in the demo library. Try another term, or connect live data.`; return; }
+  hist.push(JSON.stringify(S));
+  S.topics.push(t);
+  S.mute = S.mute.filter(x => x !== t);
+  // a new topic starts as strong as your current average interest, so it shows up in the feed right away
+  const avg = S.clusters.length ? S.clusters.reduce((a, k) => a + k.s, 0) / S.clusters.length : 1;
+  S.clusters.push({ c: round(v), s: Math.max(1, avg), label: t });
+  if (S.clusters.length > 8) { const keep = S.clusters.pop(); S.clusters.sort((a, b) => b.s - a.s); S.clusters.length = 7; S.clusters.push(keep); }
+  if (!S.started) S.started = true;
+  fruitless = 0; cur = null; persist(); $('tErr').textContent = `Added "${t}". New papers on it are coming into your feed.`; $('tOwn').value = ''; topicDlg(); render();
+}
+function removeTopic(t) {
+  hist.push(JSON.stringify(S));
+  S.topics = S.topics.filter(x => x !== t); S.clusters = S.clusters.filter(k => k.label !== t);
+  fruitless = 0; cur = null; persist(); $('tErr').textContent = `Removed "${t}". Papers you saved on it stay in your library.`; topicDlg(); render();
+}
+$('tOpen').onclick = openTopics; $('tOpen2').onclick = openTopics; $('tDone').onclick = () => $('topDlg').close();
+$('tAdd').onclick = () => addTopic($('tOwn').value); $('tOwn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addTopic($('tOwn').value); } };
+$('tMine').onclick = e => { const b = e.target.closest('[data-trm]'); if (b) removeTopic(b.dataset.trm); };
+$('tSugg').onclick = e => { const b = e.target.closest('[data-tadd]'); if (b) addTopic(b.dataset.tadd); };
 
 $('bSave').onclick = () => act('save');
 $('bPass').onclick = () => act('pass');
